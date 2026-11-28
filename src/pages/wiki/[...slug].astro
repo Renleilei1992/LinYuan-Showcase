@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+type Props = { entry: CollectionEntry<'wiki'> };
+export async function getStaticPaths() {
+  const entries = await getCollection('wiki', ({ data }) => data.published);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const statusText = { concept: '概念阶段', prototype: '原型阶段', confirmed: '已确认' }[entry.data.status];
+---
+<SiteLayout title={entry.data.title} description={entry.data.description}>
+  <div class="content-area container">
+    <div class="article-head">
+      <a href="/wiki/" class="breadcrumb">← 返回游戏百科</a>
+      <p class="article-meta">{entry.data.section} / {statusText} / 更新于 {entry.data.updated.toLocaleDateString('zh-CN', { timeZone: 'UTC' })}</p>
+      <h1>{entry.data.title}</h1>
+      <p>{entry.data.description}</p>
+    </div>
+    <article class="prose">
+      {entry.data.status !== 'confirmed' && <div class="notice">开发期内容：本条目尚未确认为正式游戏设定或数值。</div>}
+      <Content />
+    </article>
+    <div class="spaced"><a href="/wiki/" class="btn btn-secondary">← 返回百科索引</a></div>
+  </div>
+</SiteLayout>

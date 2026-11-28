@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageHeading from '../../components/PageHeading.astro';
+const posts = (await getCollection('devlog', ({ data }) => data.published)).sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<SiteLayout title="开发日志" description="《临渊封魔录》的公开开发纪事与阶段性更新。">
+  <PageHeading eyebrow="DEVELOPMENT JOURNAL" title="临渊开发纪事" description="记录每一次前进，也如实记录未完成的部分。这里讲述的是开发过程，而不是已经兑现的发行承诺。" />
+  <div class="content-area container">
+    <div class="collection-grid">
+      {posts.map((entry) => <a href={'/devlog/' + entry.id + '/'} class="collection-card">
+        <span class="eyebrow">{entry.data.date.toLocaleDateString('zh-CN',{timeZone:'UTC'})} / {entry.data.tag}</span>
+        <h2>{entry.data.title}</h2>
+        <p>{entry.data.description}</p>
+        <span class="more">阅读全文</span>
+      </a>)}
+    </div>
+  </div>
+</SiteLayout>
