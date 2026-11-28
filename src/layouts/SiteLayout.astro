@@ -15,9 +15,9 @@ interface Props {
 const { title, description = '《临渊封魔录》——第三人称修仙 RPG 与阵法守城游戏，探索临渊世界、阵法、角色与妖兽图鉴。', image = '/illustrations/island.svg' } = Astro.props;
 // Only enable font styles when an uploaded binary is present at build time.
 const displayFontCandidates = [
-  { file: 'black-myth-u.woff2', stylesheet: '/fonts/black-myth-woff2.css', mime: 'font/woff2' },
-  { file: 'black-myth-u.otf', stylesheet: '/fonts/black-myth-otf.css', mime: 'font/otf' },
-  { file: 'black-myth-u.ttf', stylesheet: '/fonts/black-myth-ttf.css', mime: 'font/ttf' },
+  { file: 'ly-display-v1.woff2', stylesheet: '/fonts/ly-display-woff2.css', mime: 'font/woff2' },
+  { file: 'ly-display-v1.otf', stylesheet: '/fonts/ly-display-otf.css', mime: 'font/otf' },
+  { file: 'ly-display-v1.ttf', stylesheet: '/fonts/ly-display-ttf.css', mime: 'font/ttf' },
 ] as const;
 const displayFont = displayFontCandidates.find(({ file }) =>
   existsSync(join(process.cwd(), 'public', 'fonts', file))
