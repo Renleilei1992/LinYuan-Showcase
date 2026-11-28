@@ -33,3 +33,12 @@
 - CI npm run build（含字体校验）与 npm run check 都已通过才写“验证完成”。
 - 网站是否真正部署和浏览器是否显示字体，分别记录；不能由 CI 推断。
 - 若本次已经合并 main，更新此文件时只更改确实变化的“待验证”项目。
+
+
+## 追加交接：2026-11-28 Cloudflare 构建故障
+
+- Cloudflare Deployments 截图证实最新构建失败，Astro 自身生成 15 页成功，但在 `bun run build` 结束处 exitCode 1。
+- GitHub 使用 Node.js 22 且 CI 成功，Cloudflare 使用 Bun 构建；重点怀疑原 `build = "astro build && node scripts/check-display-font.mjs"` 的后置脚本兼容性。
+- 修复方案已作为代码变更提出：生产 build 只做 `astro build`，将字体校验放到 GitHub Actions 的独立 `npm run check:font` 步骤。
+- 下一会话第一件事：**检查最新 main HEAD、GitHub Actions 与 Cloudflare Deployments。** 若 Cloudflare 恢复成功，记录首次真实成功的部署版本；如继续失败，获取完整 build log（点击 Download log），定位首次错误，并继续修复。
+- 字体文件已存在 GitHub：`public/fonts/ly-display-v1.woff2`，不需要重新裁剪或重新上传。

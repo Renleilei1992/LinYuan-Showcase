@@ -46,7 +46,7 @@
 
 ## 字体接入（V0.3）
 
-已上传 public/fonts/ly-display-v1.woff2（8.52 MiB，提交 1d376b9）；Astro 静态构建自动将 LYDisplay 应用于主要标题。npm run build 还会执行字体文件签名、产物复制及 HTML 引用检查；浏览器字形效果须独立验收。
+已上传 public/fonts/ly-display-v1.woff2（8.52 MiB，提交 1d376b9）；Astro 静态构建自动将 LYDisplay 应用于主要标题。GitHub Actions 在 npm run build 之后独立执行 npm run check:font，核验字体签名、静态文件及 HTML 引用；浏览器字形效果仍需单独验收。
 
 不再使用之前的 `?font=black-myth` 本机预览模式。详细操作见 [WebFont 接入说明](public/fonts/README.md) 与 [字体方案](docs/FONT_LICENSES.md)。
 
@@ -57,4 +57,4 @@
 - docs/ai/README.md 是文档总索引。
 - docs/ai/STATE.md 记录目前已验证的状态，docs/ai/DECISIONS.md 记录长期决策。
 - docs/ai/HANDOFF.md 是下一会话交接信息，新会话优先阅读。
-- CI 与 Cloudflare 实际部署应分别核验；详情见 docs/DEPLOYMENT.md。
+- 构建命令：npm run build；字体检查：npm run check:font；类型检查：npm run check。GitHub CI 独立运行三项，Cloudflare 只负责 Astro 构建。GitHub 与 Cloudflare 实际部署应分别核验；详见 docs/DEPLOYMENT.md。

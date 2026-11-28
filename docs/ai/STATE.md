@@ -44,3 +44,11 @@
 ## 接续时注意
 
 不要将旧“未上传字体”“仅本机字体预览”的记载视为最新状态；V0.2.2 本机预览已被 V0.3 正式接入替代。详细下一步见 HANDOFF.md。
+
+
+## 2026-11-28 Cloudflare 部署事件
+
+- 负责人提供 Cloudflare Deployments 截图：约 19:05（UTC+08）新版部署 FAILED，Astro 已生成 15 个静态页面，随后 `bun run build` 以 exitCode 1 结束。主分支 GitHub Actions 同时为 success，故两套环境结果确实不同。
+- 可疑变更：V0.3.2 曾将 `node scripts/check-display-font.mjs` 串入 `build` 脚本；Node 22 CI 通过而 Cloudflare Bun 环境未通过。具体导致 exitCode 1 的内部错误尚未从完整日志证实。
+- 修复方向：`build` 恢复为 `astro build`，GitHub Actions 在 build 后单独执行 `npm run check:font`。修复代码是否已合并、main CI 与 Cloudflare 是否恢复，以新会话实际查询的 commit/Actions/Deployments 为准。
+- Cloudflare Workers 静态资源单文件限制 25 MiB，当前 8.52 MiB WOFF2 不超限。

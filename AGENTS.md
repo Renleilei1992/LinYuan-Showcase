@@ -26,7 +26,7 @@
 - src/content.config.ts 是 Wiki / Devlog 数据结构入口；published: false 不生成对外文章。
 - src/styles/global.css 为底层样式，src/styles/cinematic.css 为展示主题，src/styles/typography.css 管理标题字体。
 - 标题 WebFont 为 public/fonts/ly-display-v1.woff2（后备支持同名 .otf/.ttf），构建时由 SiteLayout.astro 判断；普通正文和导航保持易读字体。不要恢复已淘汰的 ?font=black-myth 本机预览。
-- npm run build 会生成静态站并校验字体文件、输出及引用；npm run check 做 Astro/TS 检查。不得只凭一条构建成功就宣称 Cloudflare 线上字体已经正常显示。
+- npm run build 只执行 Astro 静态构建，保持与 Cloudflare Bun 构建兼容；npm run check:font 单独核验字体文件、dist 复制及引用；npm run check 做 Astro/TS 检查。GitHub Actions 依次运行三项，不要把 Node 校验脚本再串入生产 build 命令。不得只凭 GitHub CI 成功宣称 Cloudflare 已部署。
 - 新页面保持响应式、图片 alt、prefers-reduced-motion 与可读性；不因装饰牺牲网页性能。
 
 ## 开发与提交

@@ -27,3 +27,18 @@
 6. 发现异常按需要回滚 Cloudflare 上一健康部署，或者 Git revert。
 
 参见 docs/ai/STATE.md、docs/ai/HANDOFF.md、docs/PUBLISHING_POLICY.md。
+
+
+## 2026-11-28 Cloudflare 构建失败与修复
+
+负责人提供的 Cloudflare Deployments 截图显示：约 19:05（UTC+08）生产构建执行 `bun run build` 时，Astro 已报告“15 page(s) built”与“Complete!”；随后自定义构建命令退出码 1，部署失败。完整失败输出未提供，因此不能将下面的触发原因作为已经证明的事实。
+
+与最后一次正常发布相比，主仓库此前将 `package.json` 的 `build` 改为 `astro build && node scripts/check-display-font.mjs`。GitHub Actions 使用 Node 22，验证通过；Cloudflare 经 Bun 执行，环境差异可能导致构建后的 Node 校验步骤失败。
+
+本次处理：
+1. 生产 `npm run build` / `bun run build` 仅执行 `astro build`，恢复最小静态站构建。
+2. 字体完整性校验保留为独立 `npm run check:font`，并放入 GitHub Actions 的 build 之后。
+3. PR 和 main 的 Actions 必须三项通过：build / check:font / check。
+4. Cloudflare 的下一次部署仍需在 Workers & Pages → Deployments 验证成功；若仍失败，请下载并提供**完整构建日志**，尤其 Astro “Complete!” 后的第一条错误，不仅是最后的泛化错误信息。
+
+上传的 WOFF2 为 8.52 MiB，低于 Cloudflare Workers 静态文件单文件 25 MiB 限制，暂不把文件大小当成此次部署失败的原因。
