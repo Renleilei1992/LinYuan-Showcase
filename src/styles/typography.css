@@ -17,7 +17,7 @@ body.has-custom-display-font :is(
   .footer-main h2,
   .prose h2
 ) {
-  font-family: "LinYuanBlackMythWeb", var(--serif);
+  font-family: "LYDisplay", var(--serif);
   font-weight: 400;
 }
 body.has-custom-display-font .cinema-hero h1 {

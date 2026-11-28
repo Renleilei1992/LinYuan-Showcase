@@ -12,9 +12,9 @@ LinYuan-Showcase 使用三级排版：
 
 在 public/fonts 目录提供**其中一种**文件：
 
-- black-myth-u.woff2（优先）
-- black-myth-u.otf
-- black-myth-u.ttf
+- ly-display-v1.woff2（优先）
+- ly-display-v1.otf
+- ly-display-v1.ttf
 
 Cloudflare / Astro 每次静态构建检查文件是否存在。有文件就启用，缺文件就保持当前开放字体设计；不产生无效的 WebFont 加载请求。
 
@@ -22,7 +22,7 @@ Cloudflare / Astro 每次静态构建检查文件是否存在。有文件就启�
 
 - src/layouts/SiteLayout.astro
 - src/styles/typography.css
-- public/fonts/black-myth-*.css
+- public/fonts/ly-display-*.css
 
 可用的具体字体文件及其网站发布权限由项目负责人提供和确认。本仓库不附带汉仪黑神话 U 的商业字体二进制文件。
 
@@ -38,3 +38,9 @@ Cloudflare / Astro 每次静态构建检查文件是否存在。有文件就启�
 WebFont 自动应用于官网主标题、首页玩法区块和图鉴卡片标题、世界观栏目标题、Wiki/开发日志文章主标题等；不用于数字、UI 控件、导航、正文。
 
 注意字体文件的可下载和网站嵌入权限可能不同。未经确认的网站许可，不在公开仓库里添加第三方字体二进制文件。
+
+## V0.3.1 中性资源命名
+
+当前项目负责人提供的是 TTF 字体。上传前可将本机字体文件的副本重命名为 `ly-display-v1.ttf`，并上传至 `public/fonts/`。WebFont 的 CSS family 名称为 `LYDisplay`。
+
+资源名去品牌化仅改变文件路径，不会对公开站点的字体数据提供防复制能力；浏览器需要下载 WebFont 才能渲染。具体使用权限以项目负责人取得的许可为准。完整说明见 `public/fonts/README.md`。

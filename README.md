@@ -46,6 +46,6 @@
 
 ## 字体接入（V0.3）
 
-网站已经支持正式 WebFont 构建接入。向 `public/fonts/` 放入命名为 `black-myth-u.woff2`、`black-myth-u.otf` 或 `black-myth-u.ttf` 的相应字体文件后，下次构建会自动为主标题、栏目标题和图鉴卡片标题启用；未添加文件时保持当前开放字体。
+网站已经支持正式 WebFont 构建接入。向 `public/fonts/` 放入命名为 `ly-display-v1.woff2`、`ly-display-v1.otf` 或 `ly-display-v1.ttf` 的相应字体文件后，下次构建会自动为主标题、栏目标题和图鉴卡片标题启用；未添加文件时保持当前开放字体。
 
 不再使用之前的 `?font=black-myth` 本机预览模式。详细操作见 [WebFont 接入说明](public/fonts/README.md) 与 [字体方案](docs/FONT_LICENSES.md)。
