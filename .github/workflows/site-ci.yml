@@ -18,5 +18,7 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Build static website
         run: npm run build
+      - name: Validate display font assets
+        run: npm run check:font
       - name: Validate Astro types and content
         run: npm run check

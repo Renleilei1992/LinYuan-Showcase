@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-display-font.mjs",
+    "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
     "check:font": "node scripts/check-display-font.mjs"

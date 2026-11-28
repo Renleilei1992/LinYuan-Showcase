@@ -1,5 +1,12 @@
 # 网站更新记录
 
+## V0.3.3 · 修复 Cloudflare Bun 构建兼容性（2026-11-28）
+
+- 根据 Cloudflare Deployments 失败截图，将生产 `build` 恢复为纯 `astro build`。
+- 字体完整性检查 `npm run check:font` 仍保留，但调整至 GitHub Actions 的单独步骤；不会阻断 Cloudflare 的 Astro 静态构建。
+- 记录 Cloudflare 与 GitHub 不同的构建环境、部署失败现象和后续验证步骤。
+- Cloudflare 是否恢复需要下一次部署实测；本项在部署确认前不可标注“线上已修复”。
+
 ## V0.3.2 · 字体构建校验与跨会话记忆（2026-11-28）
 
 - 字体由项目负责人上传至 main：public/fonts/ly-display-v1.woff2，8.52 MiB，提交 1d376b9，GitHub Actions 成功。

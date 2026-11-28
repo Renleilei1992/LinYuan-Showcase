@@ -6,7 +6,7 @@
 
 - [ ] 无私有 UE 源码、凭据、个人绝对路径、第三方供应商原包等。
 - [ ] 概念、原型、已确认、AI 概念图与 UE 实机标记准确。
-- [ ] npm run build（包括 WebFont 检查）和 npm run check 通过。
+- [ ] npm run build、npm run check:font 和 npm run check 分别通过。
 - [ ] UI 改动已考虑移动端、对比度、alt 和可访问性；未能验证的项注明。
 - [ ] 实现状态变化时更新 docs/ai/STATE.md 与 CHANGELOG.md。
 - [ ] 长期方案变化时更新 docs/ai/DECISIONS.md。

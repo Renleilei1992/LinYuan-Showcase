@@ -20,7 +20,7 @@
 - 前端 src/layouts/SiteLayout.astro 构建时检测 public/fonts 下的 .woff2/.otf/.ttf，优先 WOFF2；启用 public/fonts/ly-display-woff2.css 和 body.has-custom-display-font。
 - src/styles/typography.css 为 LYDisplay 设置主标题、区块/卡片和文章标题；长段正文、导航和按钮仍使用可读字体。
 - 字体文件已进入 main；该上传提交的 GitHub Actions (run 46137702961) 已成功完成。此结论是 CI/build 层面的，不是独立浏览器视觉验收。
-- 本轮增加 scripts/check-display-font.mjs，在 npm run build 之后验证文件签名、静态复制结果和 HTML 引用。其通过状态以合并后的 GitHub Actions 为准。
+- 本轮增加 scripts/check-display-font.mjs，GitHub Actions 在独立 npm run check:font 步骤验证文件签名、dist 复制结果和 HTML 引用；Cloudflare 生产 build 不执行此 Node 校验。
 - 字体仅保留常用/项目相关字符，有缺字回退的可能；8.52 MiB 仍是比较重的首屏资源，后续可评估按网页字形范围进一步优化。
 
 ## 当前视觉与内容规则
@@ -44,3 +44,11 @@
 ## 接续时注意
 
 不要将旧“未上传字体”“仅本机字体预览”的记载视为最新状态；V0.2.2 本机预览已被 V0.3 正式接入替代。详细下一步见 HANDOFF.md。
+
+
+## 2026-11-28 Cloudflare 部署事件
+
+- 负责人提供 Cloudflare Deployments 截图：约 19:05（UTC+08）新版部署 FAILED，Astro 已生成 15 个静态页面，随后 `bun run build` 以 exitCode 1 结束。主分支 GitHub Actions 同时为 success，故两套环境结果确实不同。
+- 可疑变更：V0.3.2 曾将 `node scripts/check-display-font.mjs` 串入 `build` 脚本；Node 22 CI 通过而 Cloudflare Bun 环境未通过。具体导致 exitCode 1 的内部错误尚未从完整日志证实。
+- 修复方向：`build` 恢复为 `astro build`，GitHub Actions 在 build 后单独执行 `npm run check:font`。修复代码是否已合并、main CI 与 Cloudflare 是否恢复，以新会话实际查询的 commit/Actions/Deployments 为准。
+- Cloudflare Workers 静态资源单文件限制 25 MiB，当前 8.52 MiB WOFF2 不超限。
