@@ -8,7 +8,7 @@ https://linyuan-showcase.renleilei1992.workers.dev/
 
 Cloudflare 控制台中使用 Workers & Pages，生产地址为 workers.dev。这可能使用 Cloudflare 新版 Workers 静态站托管界面，而不是传统 pages.dev 域名。请以现有部署工作流为准，不要为了域名后缀不同重建项目。
 
-V0.1 的代码来自 LinYuan-Showcase 的 main 分支；V0.2 的源码和图片变更先在独立 GitHub 分支通过 PR 验收。
+V0.1 的代码来自 LinYuan-Showcase 的 main 分支。V0.2 的图片已上传到独立 PR 分支，经过 Git Blob SHA 核对和 CI 检查后进入合并部署流程；实际是否已由 Cloudflare 部署需另行确认。
 
 ## 发布流程
 

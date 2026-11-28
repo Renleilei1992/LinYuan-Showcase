@@ -7,8 +7,8 @@
 ## 网站入口与状态
 
 - 官网：https://linyuan-showcase.renleilei1992.workers.dev/
-- V0.1 已部署且由项目负责人确认可公开访问。
-- V0.2 为“电影感仙侠游戏官网”升级，首页大画幅、三张剧情式玩法卡、概念图画廊以及塔系视觉方案。新素材需独立上传并通过权利确认后再发布。
+- V0.1 已部署且由项目负责人确认可公开访问；V0.2 可在 GitHub 合并后由 Cloudflare 按现有集成更新。
+- V0.2 为“电影感仙侠游戏官网”升级，首页大画幅、三张剧情式玩法卡、概念图画廊以及塔系视觉方案。8 张 WebP 素材已上传并经过 Git Blob 完整性核对，项目负责人确认官网展示授权。
 - 当前所有塔型、阵法/玄渊延展插画均标明“概念”，不可等同于 UE 实机或正式产品设定。
 
 ## 技术与启动
@@ -31,8 +31,8 @@
 - src/pages：首页、世界观、修行者、妖兽、建筑、媒体、Wiki、开发日志。
 - src/content：公开 Wiki 和开发日志，published: false 不会发布。
 - src/styles/global.css：全站基础设计；src/styles/cinematic.css：V0.2 电影感主题。
-- src/components/CinematicImage.astro：优先使用 media/v02 WebP，上传前安全回退内置 SVG。
-- public/media/v02：V0.2 优化图片；上传操作见 docs/MEDIA_UPLOAD.md。
+- src/components/CinematicImage.astro：直接引用已上传的 media/v02 WebP，无额外图片替换 JavaScript。
+- public/media/v02：V0.2 优化图片；上传记录见 docs/MEDIA_UPLOAD.md。
 - docs/ASSET_PROVENANCE.md：图像来源、概念与实机标记及版权状态。
 - AGENTS.md：AI 与人工公开协作边界。
 

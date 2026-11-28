@@ -1,7 +1,8 @@
 ---
 interface Props {
   src: string;
-  fallback: string;
+  /** Retained for compatibility with V0.2 page props; direct WebP image is now committed. */
+  fallback?: string;
   alt: string;
   width: number;
   height: number;
@@ -9,12 +10,11 @@ interface Props {
   loading?: 'lazy' | 'eager';
   fetchpriority?: 'high' | 'low' | 'auto';
 }
-const { src, fallback, alt, width, height, loading = 'lazy', fetchpriority = 'auto' } = Astro.props;
+const { src, alt, width, height, loading = 'lazy', fetchpriority = 'auto' } = Astro.props;
 const className = Astro.props.class ?? '';
 ---
 <img
-  src={fallback}
-  data-v02-src={src}
+  {src}
   class={className}
   {alt}
   {width}
@@ -23,18 +23,3 @@ const className = Astro.props.class ?? '';
   {fetchpriority}
   decoding="async"
 />
-<script>
-  // The Public repo currently receives binary uploads in a separate manual step.
-  // Until then, fallback SVG art keeps all pages functional and avoids broken images.
-  // After the media files arrive, the original concept art replaces each placeholder.
-  document.querySelectorAll<HTMLImageElement>('img[data-v02-src]').forEach((img) => {
-    const target = img.dataset.v02Src;
-    if (!target) return;
-    const loader = new Image();
-    loader.onload = () => {
-      img.src = target;
-      img.classList.add('cinematic-image-ready');
-    };
-    loader.src = target;
-  });
-</script>
