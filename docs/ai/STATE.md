@@ -59,3 +59,12 @@
 - 用户提供两张线上首页截图和 Chrome Network：书法与衬线字体外观交替出现，而 Network 中出现了 Google Fonts 的字体请求，但没有 `/fonts/ly-display-woff2.css` 和 `/fonts/ly-display-v1.woff2` 请求。这证明截图对应的网页没有实际请求 LYDisplay，不能把 CI 成功视为字体已上线。
 - 核查源码发现 `SiteLayout.astro` 依赖 `existsSync(join(process.cwd(), 'public', 'fonts', file))` 决定是否输出字体链接和 body 激活 class；该检测受到 Cloudflare 构建/运行工作目录影响。本次修复移除条件路径判断，直接在 HTML 输出静态字体 stylesheet、preload 和 `has-custom-display-font` class。
 - GitHub `main` 已存在 8.52 MiB 的 WOFF2，路径正确。修改后 CI 应核对生成 HTML 包含 link/preload 和 CSS class；但 Cloudflare 浏览器 Network 200、Computed font family 以及移动端外观仍必须单独验收。
+
+
+## V0.3.5 字体层级调整（2026-11-28）
+
+- 用户已经通过 Chrome Network 截图确认 V0.3.4 的 LYDisplay 字体实际加载；浏览器同时请求 `ly-display-woff2.css` 和 `ly-display-v1.woff2`，主标题变为书法字形，Cloudflare 最新版本已经正常部署。
+- 用户接受主标题效果，并同意引入更柔和的霞鹜文楷与更清晰的思源黑体/Noto Sans SC 分层；无需用户手动上传或转换字体。
+- 目标层级：LYDisplay 用于高优先级大标题；霞鹜文楷 GB 用于副标题、世界观叙事与卡片标题；Noto Sans SC 用于正文/导航/按钮；Noto Serif SC 仅保留少量书卷型印刷字。
+- 霞鹜文楷 GB 通过 jsDelivr 的版本固定、Unicode-range 分包 CSS 加载；Google Fonts 载入 Noto Sans SC / Noto Serif SC。第三方 CDN 断连时用系统字体回退。
+- 是否已经视觉验收新版本的霞鹜文楷 GB 与 Noto Sans SC：待 Cloudflare 对应提交部署后，在 Chrome Network 和 Rendered Fonts 检查；CI 只能验证 Astro 静态站。

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap');
 :root {
   color-scheme: dark;
   --bg: #091a20;
@@ -12,8 +12,9 @@
   --gold-soft: #eedab5;
   --cyan: #91c3c1;
   --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
-  --brush: "Ma Shan Zheng", "Noto Serif SC", "Songti SC", serif;
-  --sans: system-ui, -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+  --brush: "LYDisplay", "Noto Serif SC", "Songti SC", serif;
+  --literary: "LXGW WenKai GB", "KaiTi", "STKaiti", "Noto Serif SC", serif;
+  --sans: "Noto Sans SC", system-ui, -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
