@@ -1,18 +1,28 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageHeading from '../../components/PageHeading.astro';
+import CinematicImage from '../../components/CinematicImage.astro';
 ---
-<SiteLayout title="妖兽图鉴" description="正在构思中的临渊妖兽图鉴、敌潮体系和首领档案。">
-  <PageHeading eyebrow="CREATURES OF THE ABYSS" title="玄渊异闻" description="越过群峰与岛岸的，是尚未被完全辨识的妖潮。正式怪物图鉴将在外形和玩法确认后逐步开放。" />
+<SiteLayout title="妖兽图鉴" description="临渊玄渊妖潮的视觉方向与仍在探索中的敌人体系。">
+  <PageHeading eyebrow="CREATURES OF THE ABYSS" title="玄渊异闻" description="群峰之外，海天之间，尚未被完全辨识的妖潮正在涌动。" />
   <div class="content-area container">
-    <div class="split-showcase">
-      <img src="/illustrations/abyss.svg" alt="水灵与玄渊意象原创网页插画" width="900" height="620"/>
-      <div class="split-content"><span class="eyebrow">CREATURE ARCHIVE</span><h2>妖潮尚未定型</h2><p>临渊的敌人设计需要同时匹配海岛生态、玄幻世界观与守城战斗。当前存在不同敌人技术原型，但不能将试验资产直接当作正式世界设定。</p><p>后续将以独立条目记录妖兽所属区域、行动方式、能力和掉落概念。</p></div>
+    <div class="cinema-world">
+      <div class="cinema-world-image">
+        <CinematicImage src="/media/v02/abyss-scene.webp" fallback="/illustrations/abyss.svg"
+          alt="AI 概念延展：临渊城外的玄青风暴与深海异光" width={1536} height={500}/>
+        <span class="cinema-media-label">玄渊意象 · AI 概念延展 / 非游戏实机</span>
+      </div>
+      <div class="cinema-world-copy">
+        <span class="eyebrow">SHADOWS BEYOND THE SEA</span>
+        <h2>妖潮将至</h2>
+        <p>临渊的敌人设计需要同时匹配海岛环境、东方修仙世界观与守城战斗。目前存在不同敌人技术试点，但未完成正式怪物图鉴。</p>
+        <p>本页暂时以环境气氛传达玄渊威胁；不虚构正式首领姓名、掉落、技能或数值。</p>
+      </div>
     </div>
     <div class="section-head spaced"><span class="eyebrow">FUTURE ENTRIES</span><h2>图鉴分类规划</h2></div>
     <div class="collection-grid">
       <article class="collection-card"><span class="eyebrow">TYPE 01</span><h3>普通妖潮</h3><p>以群体推进与战场压迫为主要体验，具体形态待确认。</p><span class="status">分类草案</span></article>
-      <article class="collection-card"><span class="eyebrow">TYPE 02</span><h3>精英异兽</h3><p>拥有更鲜明动作与机制的独立敌人，具体设定待确认。</p><span class="status">分类草案</span></article>
+      <article class="collection-card"><span class="eyebrow">TYPE 02</span><h3>精英异兽</h3><p>拥有鲜明动作与机制的独立敌人，具体设定待确认。</p><span class="status">分类草案</span></article>
       <article class="collection-card"><span class="eyebrow">TYPE 03</span><h3>玄渊首领</h3><p>承担阶段性挑战与故事演出的重要敌人，尚未公布。</p><span class="status">分类草案</span></article>
     </div>
   </div>

@@ -1,24 +1,51 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageHeading from '../../components/PageHeading.astro';
+import CinematicImage from '../../components/CinematicImage.astro';
+
+const proposals = [
+  { file:'tower-fire.webp', title:'焚火', label:'火系视觉概念', alt:'白石木构防御塔，塔顶升起橙红色火焰', fallback:'/illustrations/tower.svg' },
+  { file:'tower-metal.webp', title:'金系', label:'金系视觉概念', alt:'白石深青瓦防御塔，塔顶金色光束', fallback:'/illustrations/tower.svg' },
+  { file:'tower-lightning.webp', title:'雷电', label:'雷电视觉概念', alt:'白石深青瓦防御塔，塔顶紫电游走', fallback:'/illustrations/tower.svg' },
+  { file:'tower-ice.webp', title:'冰凌', label:'冰凌视觉概念', alt:'白石深青瓦防御塔，塔顶青蓝冰晶灵光', fallback:'/illustrations/tower.svg' },
+];
 ---
-<SiteLayout title="仙门建筑" description="镇渊台、光棱折射塔、陨石塔与临渊岛仙门建筑概念。">
-  <PageHeading eyebrow="ARCHITECTURE & DEFENSE" title="仙门建筑志" description="白石为骨，深青为瓦，灵光游走于群峰之间。建筑既是世界的一部分，也可能承担真正的防守职责。" />
+<SiteLayout title="仙门建筑" description="临渊岛防御塔、塔网和仙门建筑视觉概念；设计方案不代表已实现玩法。">
+  <PageHeading eyebrow="ARCHITECTURE & DEFENSE" title="仙门建筑志" description="白石为骨，深青为瓦。灵塔沿群峰伫立，为仙门守御提供另一重力量。" />
   <div class="content-area container">
-    <div class="split-showcase">
-      <img src="/illustrations/tower.svg" width="900" height="620" alt="原创防御塔的网页版风格意象图" />
-      <div class="split-content">
-        <span class="eyebrow">FORTIFICATION</span><h2>塔网与镇渊</h2>
-        <p>防御塔承担自动战斗和阵地支援；镇渊核心是防守目标，也是未来世界叙事和玩法的重要锚点。</p>
-        <p>本页插画仅为网站主题示意，不是 UE5 游戏最终模型截图。</p>
-        <a href="/wiki/defense-network/" class="btn btn-secondary">阅读塔网机制　→</a>
+    <div class="cinema-world">
+      <div class="cinema-world-image">
+        <CinematicImage src="/media/v02/tower-metal.webp" fallback="/illustrations/tower.svg"
+          alt="金系仙门防御塔的概念外观，白石高塔与金色光束" width={1086} height={1448}/>
+        <span class="cinema-media-label">灵塔视觉方案 · 非 UE 游戏最终资产</span>
+      </div>
+      <div class="cinema-world-copy">
+        <span class="eyebrow">THE DEFENSE NETWORK</span><h2>塔网与镇渊</h2>
+        <p>在玩法原型中，陨石塔与光棱塔等防御设施协助修行者抵御妖潮。镇渊核心作为防守的关键目标，仍在继续打磨。</p>
+        <p>以下四系高塔图片是美术视觉提案：<strong>不能据此推断四套对应的攻击系统或属性克制已实装</strong>。</p>
+        <a href="/wiki/defense-network/" class="btn btn-secondary">了解实际原型机制　→</a>
       </div>
     </div>
-    <div class="section-head spaced"><span class="eyebrow">STRUCTURES</span><h2>设施索引</h2></div>
+    <section class="cinema-section" aria-labelledby="tower-gallery-title">
+      <div class="cinema-section-heading">
+        <div><span class="eyebrow">CONCEPT DESIGN / THE FOUR VISUAL DIRECTIONS</span><h2 id="tower-gallery-title">四系灵塔 · 视觉探索</h2><p>以同一建筑母型探索火、金、雷、冰的不同顶部能量形态。最终建筑与技能设定尚未定稿。</p></div>
+      </div>
+      <div class="cinema-tower-grid">
+        {proposals.map((tower) => <figure class="cinema-tower">
+          <div class="cinema-tower-art">
+            <CinematicImage src={'/media/v02/' + tower.file} fallback={tower.fallback}
+              alt={tower.alt} width={1086} height={1448}/>
+          </div>
+          <figcaption><span class="eyebrow">TOWER / CONCEPT ART</span><h3>{tower.title}</h3><p>{tower.label} · 设计迭代中</p></figcaption>
+        </figure>)}
+      </div>
+      <p class="cinema-note">图片来自项目负责人提供的美术参考/概念图。尚未逐项核实原创生成方式与全部授权，正式对外宣发前应完成来源确认。</p>
+    </section>
+    <div class="section-head spaced"><span class="eyebrow">IMPLEMENTATION STATUS</span><h2>守御设施 · 玩法方向</h2></div>
     <div class="collection-grid">
-      <article class="collection-card"><span class="eyebrow">DEFENSE / 01</span><h3>陨石防御塔</h3><p>以陨石打击提供范围攻势的塔防方向，战斗原型已开展。</p><span class="status">原型进行中</span></article>
-      <article class="collection-card"><span class="eyebrow">DEFENSE / 02</span><h3>光棱折射塔</h3><p>以光束与折射建立空间联系的防御设施。</p><span class="status">原型进行中</span></article>
-      <article class="collection-card"><span class="eyebrow">SANCTUM / 03</span><h3>镇渊核心</h3><p>整场防守的关键锚点；其最终外观与能力仍在探索。</p><span class="status status-warn">设计迭代中</span></article>
+      <article class="collection-card"><span class="eyebrow">DEFENSE / PROTOTYPE</span><h3>陨石防御塔</h3><p>范围打击玩法正在原型迭代，不等同于上方焚火塔外观已经实装。</p><span class="status">原型进行中</span></article>
+      <article class="collection-card"><span class="eyebrow">DEFENSE / PROTOTYPE</span><h3>光棱折射塔</h3><p>围绕光束与折射关系建立防御协作，具体模型与外观待定。</p><span class="status">原型进行中</span></article>
+      <article class="collection-card"><span class="eyebrow">SANCTUM / CONCEPT</span><h3>镇渊核心</h3><p>场景守御的关键锚点，最终形态、攻击及技能能力仍在设计。</p><span class="status status-warn">设计迭代中</span></article>
     </div>
   </div>
 </SiteLayout>
