@@ -1,48 +1,40 @@
-# 字体选择与授权（V0.2.1）
+# 网站字体方案
 
-## 字体使用层级
+LinYuan-Showcase 使用三级排版：
 
-| 层级 | 字体 | 用途 |
-| --- | --- | --- |
-| 主视觉短标题 | Ma Shan Zheng（马善政） | 首页“临渊封魔录”，书法感与笔锋 |
-| 栏目、内页标题 | Noto Serif SC | 典籍感、结构清楚的衬线标题 |
-| 网站导航、卡片、Wiki 正文 | 系统无衬线字体 | 清晰易读，避免长文书法化 |
+- 品牌大字、重要区块标题、卡片标题：游戏展示字体。
+- 一般说明性小标题：Noto Serif SC / 思源宋体同系。
+- 正文、导航、按钮、Wiki 长文：系统无衬线字体。
 
-- Ma Shan Zheng 是 Google Fonts 发行的开源字体，采用 SIL Open Font License 1.1。原始项目：https://github.com/google/fonts/tree/main/ofl/mashanzheng
-- Noto Serif SC 使用开放字体许可证，项目主页：https://fonts.google.com/noto/specimen/Noto+Serif+SC
-- 当前通过 Google Fonts CSS 加载（font-display: swap），无法访问字体 CDN 时使用 CSS 系统字体回退。不要把 Google Fonts CDN 加载能力当作中国大陆网络环境下的可用性保证。后续可考虑合法自托管和必要字符子集化。
-- 不要把字体文件放进下载链接，不作为游戏自研素材，也不以网站 MIT 代码许可证重新授权字体文件。
+## 字体文件接入（V0.3）
 
-## 关于《黑神话：悟空》同款字体
+网站代码已实现按文件存在情况自动启用 WebFont，不再依赖带查询参数的本机字体预览。
 
-“汉仪黑神话 U”是一套专门开发的中文书法字体。汉仪官方明确区分个人非商用体验和需要购买授权的商业用途，其中网页嵌入可能需要特定许可。
+在 public/fonts 目录提供**其中一种**文件：
 
-官方字体资料：https://www.hanyi.com.cn/productdetail?id=86870&type=0
-官方授权说明：https://www.hanyi.com.cn/law.php/license
+- black-myth-u.woff2（优先）
+- black-myth-u.otf
+- black-myth-u.ttf
 
-本网站没有获取汉仪黑神话的商用及 WebFont 授权，因此不嵌入其文件、不转载字形资源、不盗链第三方托管字体。可以借鉴书法标题的节奏和字重，但应建立 LinYuan 独立的识别度。
+Cloudflare / Astro 每次静态构建检查文件是否存在。有文件就启用，缺文件就保持当前开放字体设计；不产生无效的 WebFont 加载请求。
 
-## 视觉与性能建议
+采用此方式之后，开发者不需要修改 CSS 或 Astro 页面。字体接入实现集中在：
 
-- 首页大标题：书法展示字体，仅一处，勿用于长文和按钮。
-- 中级标题：宋体、留白、适度字距，清楚传达历史与仙门气质。
-- 信息密集区域：系统无衬线，正文约 14-16px，并保持足够对比度和行高。
-- 发布验证：Windows、移动端、禁用网络字体回退、中文缺字和字体加载布局稳定性。
+- src/layouts/SiteLayout.astro
+- src/styles/typography.css
+- public/fonts/black-myth-*.css
 
+可用的具体字体文件及其网站发布权限由项目负责人提供和确认。本仓库不附带汉仪黑神话 U 的商业字体二进制文件。
 
-## 可选的汉仪黑神话 U 本机字体预览（V0.2.2）
+## 开放字体回退
 
-项目负责人希望通过实际网页比较汉仪黑神话 U 的标题排版。汉仪提供个人非商业学习、研究、欣赏用途，但游戏公开网站宣传与 WebFont 字体嵌入不因此自动获得授权。
+当前后备字体 Ma Shan Zheng 和 Noto Serif SC 通过 Google Fonts 加载，并具有系统字体回退。相关参考：
 
-本项目仅提供一个由浏览者主动选择的本地预览模式：
+- Ma Shan Zheng：https://github.com/google/fonts/tree/main/ofl/mashanzheng
+- Noto Serif SC：https://fonts.google.com/noto/specimen/Noto+Serif+SC
 
-1. 项目负责人自行通过汉仪官方渠道获取个人体验字体，并按对应协议安装到自己的电脑。
-2. 在装有该字体的电脑上打开官网首页，给网址添加查询参数 ?font=black-myth。
-3. 页面仅调用 CSS local()，不会上传、下载、嵌入、转码或远程分发汉仪字体文件。
-4. 若检测到本机字体，就让主标题、栏目标题和卡片标题显示该字形；导航和正文仍使用正常易读字体。
-5. 如果没有识别到字体，页面会提示安装；删除查询参数即可退出预览。
+## 字体使用范围
 
-这是个人设计评审功能，而不是网站向公众提供的字体授权或常规默认样式。实际字体名称可能因版本不同略有差异，优先尝试 HYBlackMyth U、HYBlackMythU、汉仪黑神话 U。
+WebFont 自动应用于官网主标题、首页玩法区块和图鉴卡片标题、世界观栏目标题、Wiki/开发日志文章主标题等；不用于数字、UI 控件、导航、正文。
 
-字体与产品页面：https://www.hanyi.com.cn/productdetail?id=86870&type=0
-汉仪许可条款：https://www.hanyi.com.cn/user-doc-1
+注意字体文件的可下载和网站嵌入权限可能不同。未经确认的网站许可，不在公开仓库里添加第三方字体二进制文件。
