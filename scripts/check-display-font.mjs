@@ -55,7 +55,8 @@ if (active.file.endsWith('.woff2') && header.readUInt32BE(8) !== bytes) {
   console.error('[font-check] WOFF2 declared file length does not match actual byte count.');
   process.exit(1);
 }
-if (!html.includes('/fonts/' + active.stylesheet) || !html.includes('has-custom-display-font')) {
+if (!html.includes('/fonts/' + active.stylesheet) || !html.includes('has-custom-display-font') ||
+    (active.file.endsWith('.woff2') && !html.includes('/fonts/ly-display-v1.woff2'))) {
   console.error('[font-check] Built homepage does not activate the uploaded display WebFont.');
   process.exit(1);
 }

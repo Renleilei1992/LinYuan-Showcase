@@ -52,3 +52,10 @@
 - 可疑变更：V0.3.2 曾将 `node scripts/check-display-font.mjs` 串入 `build` 脚本；Node 22 CI 通过而 Cloudflare Bun 环境未通过。具体导致 exitCode 1 的内部错误尚未从完整日志证实。
 - 修复方向：`build` 恢复为 `astro build`，GitHub Actions 在 build 后单独执行 `npm run check:font`。修复代码是否已合并、main CI 与 Cloudflare 是否恢复，以新会话实际查询的 commit/Actions/Deployments 为准。
 - Cloudflare Workers 静态资源单文件限制 25 MiB，当前 8.52 MiB WOFF2 不超限。
+
+
+## 2026-11-28 WebFont 实际显示故障与修复
+
+- 用户提供两张线上首页截图和 Chrome Network：书法与衬线字体外观交替出现，而 Network 中出现了 Google Fonts 的字体请求，但没有 `/fonts/ly-display-woff2.css` 和 `/fonts/ly-display-v1.woff2` 请求。这证明截图对应的网页没有实际请求 LYDisplay，不能把 CI 成功视为字体已上线。
+- 核查源码发现 `SiteLayout.astro` 依赖 `existsSync(join(process.cwd(), 'public', 'fonts', file))` 决定是否输出字体链接和 body 激活 class；该检测受到 Cloudflare 构建/运行工作目录影响。本次修复移除条件路径判断，直接在 HTML 输出静态字体 stylesheet、preload 和 `has-custom-display-font` class。
+- GitHub `main` 已存在 8.52 MiB 的 WOFF2，路径正确。修改后 CI 应核对生成 HTML 包含 link/preload 和 CSS class；但 Cloudflare 浏览器 Network 200、Computed font family 以及移动端外观仍必须单独验收。

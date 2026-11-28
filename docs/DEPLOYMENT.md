@@ -42,3 +42,12 @@
 4. Cloudflare 的下一次部署仍需在 Workers & Pages → Deployments 验证成功；若仍失败，请下载并提供**完整构建日志**，尤其 Astro “Complete!” 后的第一条错误，不仅是最后的泛化错误信息。
 
 上传的 WOFF2 为 8.52 MiB，低于 Cloudflare Workers 静态文件单文件 25 MiB 限制，暂不把文件大小当成此次部署失败的原因。
+
+
+## 2026-11-28 字体显示修复（生产部署已恢复但 WebFont 未加载）
+
+用户最新截图确认 Cloudflare 网站可访问，但 DevTools Network 未包含 LYDisplay 字体 CSS/WOFF2 请求。字体链接原先在 Astro 的 SiteLayout.astro 中由 `existsSync(process.cwd()/public/fonts/...)` 决定。此条件在 GitHub 构建可成功，在 Cloudflare 适配器下不可靠。
+
+修复：页面无条件输出 `/fonts/ly-display-woff2.css` 与 `/fonts/ly-display-v1.woff2` preload，body 始终启用 `has-custom-display-font`。字体文件已实际位于 main，GitHub CI 会检测是否缺失及 dist 中是否完整复制。
+
+修复版 Cloudflare 部署完成后，请在浏览器打开 DevTools → Network → Disable cache → 重新加载，过滤 `ly-display`。应出现 CSS 和字体两个请求，状态 200；选择首页 H1 → Computed / Rendered Fonts，确认使用 LYDisplay。若没有，请核对当前 workers.dev 域名对应的 Cloudflare Workers 项目和部署 SHA，而不是重复刷新。

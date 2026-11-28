@@ -4,8 +4,6 @@ import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 import '../styles/cinematic.css';
 import '../styles/typography.css';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 
 interface Props {
   title: string;
@@ -13,16 +11,9 @@ interface Props {
   image?: string;
 }
 const { title, description = '《临渊封魔录》——第三人称修仙 RPG 与阵法守城游戏，探索临渊世界、阵法、角色与妖兽图鉴。', image = '/illustrations/island.svg' } = Astro.props;
-// Only enable font styles when an uploaded binary is present at build time.
-const displayFontCandidates = [
-  { file: 'ly-display-v1.woff2', stylesheet: '/fonts/ly-display-woff2.css', mime: 'font/woff2' },
-  { file: 'ly-display-v1.otf', stylesheet: '/fonts/ly-display-otf.css', mime: 'font/otf' },
-  { file: 'ly-display-v1.ttf', stylesheet: '/fonts/ly-display-ttf.css', mime: 'font/ttf' },
-] as const;
-const displayFont = displayFontCandidates.find(({ file }) =>
-  existsSync(join(process.cwd(), 'public', 'fonts', file))
-);
-
+// The checked-in WOFF2 asset is published as a static file by Astro/Cloudflare.
+// Never detect it using process.cwd() during rendering: Workers adapters may
+// prerender or render with a different working directory than GitHub Actions.
 const fullTitle = title === '首页' ? '临渊封魔录｜临渊而立 · 结阵封魔' : title + '｜临渊封魔录';
 ---
 <!doctype html>
@@ -39,12 +30,12 @@ const fullTitle = title === '首页' ? '临渊封魔录｜临渊而立 · 结阵
     <meta property="og:image" content={image} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    {displayFont && <link rel="stylesheet" href={displayFont.stylesheet} />}
-    {displayFont?.mime === "font/woff2" && <link rel="preload" href={"/fonts/" + displayFont.file} as="font" type="font/woff2" crossorigin />}
+    <link rel="stylesheet" href="/fonts/ly-display-woff2.css" />
+    <link rel="preload" href="/fonts/ly-display-v1.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
   </head>
-  <body class:list={[{ 'home-page': title === '首页', 'has-custom-display-font': !!displayFont } ]}>
+  <body class:list={[{ 'home-page': title === '首页', 'has-custom-display-font': true } ]}>
     <a class="skip-link" href="#main">跳转至正文</a>
     <Header />
     <main id="main"><slot /></main>
