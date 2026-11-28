@@ -44,9 +44,8 @@
 
 本站采用分层许可：网站软件代码遵循 [MIT](LICENSE-CODE.md)，原创游戏世界观、文字、角色、图鉴和图像等内容默认保留权利；第三方资源依其自身授权。详见 [LICENSE](LICENSE)、[发布规范](docs/PUBLISHING_POLICY.md) 与 [字体来源](docs/FONT_LICENSES.md)。
 
+## 字体接入（V0.3）
 
-## 汉仪黑神话字体 A/B 预览
+网站已经支持正式 WebFont 构建接入。向 `public/fonts/` 放入命名为 `black-myth-u.woff2`、`black-myth-u.otf` 或 `black-myth-u.ttf` 的相应字体文件后，下次构建会自动为主标题、栏目标题和图鉴卡片标题启用；未添加文件时保持当前开放字体。
 
-正常公开页面保持开放许可的 Ma Shan Zheng / Noto Serif SC 字体。项目负责人若要评估汉仪黑神话 U 的效果，可以在自己安装官方个人体验字体的电脑上，通过首页地址添加 ?font=black-myth 来进入本机预览模式。
-
-此模式只访问已安装的本机字体，不上传或嵌入字体文件，不改变其他访客的默认网页字体。预览会影响游戏主标题、重要栏目标题和特色卡片标题，导航与 Wiki 正文保持易读。详细见 docs/FONT_LICENSES.md。
+不再使用之前的 `?font=black-myth` 本机预览模式。详细操作见 [WebFont 接入说明](public/fonts/README.md) 与 [字体方案](docs/FONT_LICENSES.md)。
