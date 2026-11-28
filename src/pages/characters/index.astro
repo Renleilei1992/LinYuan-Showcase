@@ -1,0 +1,23 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageHeading from '../../components/PageHeading.astro';
+const characters = [
+  { title: '远程弓修', tag: '远程攻击 · 原型方向', text: '以普攻和多目标射击为核心，配合阵法控制与增幅。', index: '01' },
+  { title: '近战剑修', tag: '近身战斗 · 概念方向', text: '围绕近身爆发、溅射与关键技能建立战斗节奏。', index: '02' },
+  { title: '远程法修', tag: '阵法输出 · 概念方向', text: '侧重阵法伤害、范围控制与战场调度。', index: '03' },
+];
+---
+<SiteLayout title="修行者图鉴" description="《临渊封魔录》正在探索中的修行者职业与战斗定位。">
+  <PageHeading eyebrow="PATHS OF CULTIVATION" title="修行者" description="以身入局，以法御敌。现阶段展示的是角色战斗方向，而非已完成的正式角色图鉴。" />
+  <div class="content-area container">
+    <div class="notice">图鉴中的职业与能力属于开发期概念。正式名称、造型、技能与数值以未来版本为准。</div>
+    <div class="collection-grid">
+      {characters.map((role) => <article class="collection-card">
+        <span class="eyebrow">{role.index} · PATH</span>
+        <h2>{role.title}</h2><p>{role.text}</p>
+        <span class="status status-warn">{role.tag}</span>
+      </article>)}
+    </div>
+    <div class="section-head spaced"><span class="eyebrow">MORE TO COME</span><h2>人物志，尚待续写</h2><p>随着原型稳定，我们会逐步补充角色立绘、背景、技能演示与可确认的属性资料。</p></div>
+  </div>
+</SiteLayout>

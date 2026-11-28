@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageHeading from '../../components/PageHeading.astro';
+const articles = (await getCollection('wiki', ({ data }) => data.published)).sort((a,b) => a.data.section.localeCompare(b.data.section,'zh-CN'));
+const names = { concept: '概念', prototype: '原型', confirmed: '已确认' };
+---
+<SiteLayout title="游戏百科" description="临渊封魔录 Wiki：阵法、战斗机制、建筑设施、世界观与数值概念。">
+  <PageHeading eyebrow="THE LINYUAN WIKI" title="仙门万象录" description="从结印到守城，从群峰到灵塔。这里用可检索的条目，逐步整理临渊世界的机制与规则。" />
+  <div class="content-area container">
+    <div class="notice">Wiki 会标注条目状态；“原型”不代表最终游戏内容或正式平衡数值。本期展示公开概览，完整研发材料仍保存在私有仓库。</div>
+    <div class="collection-grid">
+      {articles.map((entry) => <a class="collection-card" href={'/wiki/' + entry.id + '/'}>
+        <span class="eyebrow">{entry.data.section}</span>
+        <h2>{entry.data.title}</h2>
+        <p>{entry.data.description}</p>
+        <span class="status">{names[entry.data.status]}</span>
+      </a>)}
+    </div>
+  </div>
+</SiteLayout>

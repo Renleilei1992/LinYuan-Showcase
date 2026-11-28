@@ -1,0 +1,24 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageHeading from '../../components/PageHeading.astro';
+---
+<SiteLayout title="仙门建筑" description="镇渊台、光棱折射塔、陨石塔与临渊岛仙门建筑概念。">
+  <PageHeading eyebrow="ARCHITECTURE & DEFENSE" title="仙门建筑志" description="白石为骨，深青为瓦，灵光游走于群峰之间。建筑既是世界的一部分，也可能承担真正的防守职责。" />
+  <div class="content-area container">
+    <div class="split-showcase">
+      <img src="/illustrations/tower.svg" width="900" height="620" alt="原创防御塔的网页版风格意象图" />
+      <div class="split-content">
+        <span class="eyebrow">FORTIFICATION</span><h2>塔网与镇渊</h2>
+        <p>防御塔承担自动战斗和阵地支援；镇渊核心是防守目标，也是未来世界叙事和玩法的重要锚点。</p>
+        <p>本页插画仅为网站主题示意，不是 UE5 游戏最终模型截图。</p>
+        <a href="/wiki/defense-network/" class="btn btn-secondary">阅读塔网机制　→</a>
+      </div>
+    </div>
+    <div class="section-head spaced"><span class="eyebrow">STRUCTURES</span><h2>设施索引</h2></div>
+    <div class="collection-grid">
+      <article class="collection-card"><span class="eyebrow">DEFENSE / 01</span><h3>陨石防御塔</h3><p>以陨石打击提供范围攻势的塔防方向，战斗原型已开展。</p><span class="status">原型进行中</span></article>
+      <article class="collection-card"><span class="eyebrow">DEFENSE / 02</span><h3>光棱折射塔</h3><p>以光束与折射建立空间联系的防御设施。</p><span class="status">原型进行中</span></article>
+      <article class="collection-card"><span class="eyebrow">SANCTUM / 03</span><h3>镇渊核心</h3><p>整场防守的关键锚点；其最终外观与能力仍在探索。</p><span class="status status-warn">设计迭代中</span></article>
+    </div>
+  </div>
+</SiteLayout>
