@@ -146,3 +146,37 @@ body{background:#07191f}
   .cinema-hero-image{animation:none}
   .cinema-feature img,.cinema-world-image img,.cinema-tower-art img,.cinema-gallery img{transition:none!important}
 }
+
+
+/* V0.2.1: Calligraphic title, less intrusive overlay and accessible reading scale. */
+.cinema-hero h1{
+  font-family:var(--brush);font-weight:400;font-size:clamp(60px,7.4vw,106px);
+  letter-spacing:.105em;line-height:1.35;text-shadow:0 4px 26px rgba(0,0,0,.5)
+}
+.cinema-hero::before{
+  background:
+    linear-gradient(90deg,rgba(3,14,20,.88) 0%,rgba(5,17,24,.74) 26%,rgba(8,25,32,.2) 66%,rgba(6,13,20,.2) 100%),
+    linear-gradient(0deg,rgba(5,18,23,.96),transparent 24%,transparent 75%,rgba(5,18,23,.21))
+}
+.cinema-hero-image{object-position:center 37%}
+.cinema-hero-copy{font-size:17px;line-height:2.05;max-width:580px}
+.nav-link{font-size:14px}
+.cinema-feature::before{
+  background:linear-gradient(0deg,rgba(3,14,20,.99) 0%,rgba(4,15,20,.93) 19%,rgba(8,21,27,.63) 48%,rgba(7,19,25,.05) 84%)
+}
+.cinema-feature h3{font-size:31px}
+.cinema-feature p{font-size:15px;line-height:1.9;color:#e1e7e3;text-shadow:0 1px 4px #04131c88}
+.cinema-world-copy p{font-size:16px;line-height:2}
+.cinema-archive p,.section-head p{font-size:15px}
+.collection-card p,.notice{font-size:14px}
+.page-intro>p{font-size:16px}
+@media(max-width:740px){
+  .cinema-hero h1{font-size:clamp(48px,11vw,72px);letter-spacing:.065em;line-height:1.34}
+  .cinema-hero-image{object-position:56% center}
+  .cinema-hero-copy{font-size:15px}
+  .cinema-feature p{font-size:14px}
+  .cinema-hero::before{
+    background:linear-gradient(90deg,rgba(3,14,20,.89),rgba(5,17,24,.57) 65%,rgba(5,17,24,.24)),
+               linear-gradient(0deg,rgba(5,18,23,.95),transparent 35%)
+  }
+}
