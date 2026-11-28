@@ -42,3 +42,12 @@
 - 修复方案已作为代码变更提出：生产 build 只做 `astro build`，将字体校验放到 GitHub Actions 的独立 `npm run check:font` 步骤。
 - 下一会话第一件事：**检查最新 main HEAD、GitHub Actions 与 Cloudflare Deployments。** 若 Cloudflare 恢复成功，记录首次真实成功的部署版本；如继续失败，获取完整 build log（点击 Download log），定位首次错误，并继续修复。
 - 字体文件已存在 GitHub：`public/fonts/ly-display-v1.woff2`，不需要重新裁剪或重新上传。
+
+
+## 追加交接：Cloudflare 已恢复部署，但展示字体没有生效
+
+用户的 Cloudflare 生产网页再次成功打开；其 Chrome DevTools Network 截图中没有请求 LYDisplay 的 `ly-display-woff2.css` 或 `ly-display-v1.woff2`，只有 Google Fonts。首页有时呈宋体、有时呈 Ma Shan Zheng，表明不能仅凭字体外观判断新 WebFont 已加载。
+
+根因定位到 SiteLayout 通过 `process.cwd()/public/fonts` 的 existsSync 判断是否输出字体 link/class。GitHub 构建和 Cloudflare Workers 适配器环境不同，可能导致漏输出。已实施修复：强制静态引用已有 WOFF2 和 CSS、固定启用 class，并加强 CI HTML 字体引用验证。
+
+新会话最高优先级：确认含修复的 main 已由 Cloudflare 部署，再在 Chrome Network 过滤 `ly-display`，确认 CSS 与 WOFF2 返回 200；选中首页 H1 查看 Computed 的字体与 Rendered Fonts，确认实际为 LYDisplay。若请求仍不存在，核对 Cloudflare 实际绑定的 Git commit 和被访问的 workers.dev 域名是否与当前 GitHub 仓库一致。

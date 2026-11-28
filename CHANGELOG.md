@@ -1,5 +1,13 @@
 # 网站更新记录
 
+## V0.3.4 · 修复 Cloudflare WebFont 未加载（2026-11-28）
+
+- 依据线上 Network 截图发现网页未请求 ly-display CSS/WOFF2，尽管 GitHub CI 和 Cloudflare 部署已成功。
+- 移除 SiteLayout.astro 中基于 process.cwd()/existsSync 的字体文件判断，直接输出已提交字体资源的静态 stylesheet 与 preload。
+- 固定启用标题字体样式 class，避免生产环境悄然回退。
+- 强化 GitHub CI 检查字体 preload、样式与构建产物；线上实际加载仍需浏览器确认。
+- 同步记录到 AGENTS.md、docs/ai 状态/决策/交接与部署指南。
+
 ## V0.3.3 · 修复 Cloudflare Bun 构建兼容性（2026-11-28）
 
 - 根据 Cloudflare Deployments 失败截图，将生产 `build` 恢复为纯 `astro build`。

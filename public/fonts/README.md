@@ -5,10 +5,10 @@
 - font-family：LYDisplay。
 - @font-face：ly-display-woff2.css。
 - 标题样式：src/styles/typography.css。
-- 入口检测：src/layouts/SiteLayout.astro。
+- 引用入口：src/layouts/SiteLayout.astro（静态 link + preload，未使用运行时文件检测）。
 - 构建校验：scripts/check-display-font.mjs（npm run build 自动执行）。
 
-静态构建依次查找 ly-display-v1.woff2、ly-display-v1.otf、ly-display-v1.ttf；当前使用 WOFF2。如果都缺失，网站使用开放字体回退。
+生产站点已固定引入 ly-display-v1.woff2 和 ly-display-woff2.css。旧的构建时动态选择机制已移除，避免 Cloudflare Workers 与本地构建环境的文件系统路径差异。文件若缺失，字体会通过 CSS 回退到开放字体，但这应被 CI 的字体校验捕获，不应部署。
 
 ## 维护/验收
 

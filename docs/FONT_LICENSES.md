@@ -5,7 +5,7 @@
 - 当前字体文件：public/fonts/ly-display-v1.woff2。
 - 文件大小：8,935,480 字节，约 8.52 MiB；上传提交 1d376b9。
 - 字体 CSS family：LYDisplay；声明文件 public/fonts/ly-display-woff2.css。
-- src/layouts/SiteLayout.astro 在静态构建时检测文件；src/styles/typography.css 统一应用到重要标题。
+- src/layouts/SiteLayout.astro 已改为静态输出 WOFF2 stylesheet + preload，不再做运行时/构建时文件存在检测；src/styles/typography.css 统一应用到重要标题。
 - 项目负责人报告已取得相应的字体授权；具体授权文件未保存在公开仓库，不应由代码 MIT 许可推断字体的再分发范围。
 
 ## 样式分层
@@ -23,6 +23,6 @@
 
 ## 后续替换
 
-文件名约定 ly-display-v1.woff2，可选 .otf/.ttf 后备；替换时先确认授权与字体字符范围，然后 PR、构建、浏览器确认字形。重命名仅改变 URL，不是防下载机制。
+当前生产环境固定引用 ly-display-v1.woff2；如需切换 .otf/.ttf 或新版本字体，必须同步修改 SiteLayout.astro、对应 @font-face CSS 和验证脚本。替换后检查浏览器字体请求及可读性。重命名仅改变 URL，不是防下载机制。
 
 详细目录说明见 public/fonts/README.md。

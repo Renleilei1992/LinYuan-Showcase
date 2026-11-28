@@ -16,6 +16,7 @@
 | D-010 | 2026-11-28 | GitHub PR + Astro build/check + Cloudflare 静态部署 | CI 和生产实际访问分开核验，避免只看 GitHub 成功就认为发布成功 |
 | D-011 | 2026-11-28 | 长期项目记忆写入 AGENTS.md + docs/ai/，不依赖聊天上下文 | 多会话、ChatGPT、Codex 可复用，历史可审查，减少重复问答 |
 | D-012 | 2026-11-28 | Cloudflare 生产 build 只执行 Astro；字体校验单独在 GitHub CI 运行 | Cloudflare 使用 Bun，Node 构建后链式校验可能在该环境失败；解耦部署与验证，保留 CI 对字体签名、dist 拷贝和 HTML 引用的检查 |
+| D-013 | 2026-11-28 | 固定在 SiteLayout 输出 WebFont stylesheet/preload，禁用基于 process.cwd 的运行环境文件检测 | GitHub/Cloudflare 的文件系统行为可能不同；字体资源已是已提交的确定性文件，路径由 CI 验证，防止生产 HTML 漏掉字体 link |
 
 ## 变更决策的规则
 
