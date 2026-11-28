@@ -20,7 +20,7 @@
 - 前端 src/layouts/SiteLayout.astro 构建时检测 public/fonts 下的 .woff2/.otf/.ttf，优先 WOFF2；启用 public/fonts/ly-display-woff2.css 和 body.has-custom-display-font。
 - src/styles/typography.css 为 LYDisplay 设置主标题、区块/卡片和文章标题；长段正文、导航和按钮仍使用可读字体。
 - 字体文件已进入 main；该上传提交的 GitHub Actions (run 46137702961) 已成功完成。此结论是 CI/build 层面的，不是独立浏览器视觉验收。
-- 本轮增加 scripts/check-display-font.mjs，在 npm run build 之后验证文件签名、静态复制结果和 HTML 引用。其通过状态以合并后的 GitHub Actions 为准。
+- 本轮增加 scripts/check-display-font.mjs，GitHub Actions 在独立 npm run check:font 步骤验证文件签名、dist 复制结果和 HTML 引用；Cloudflare 生产 build 不执行此 Node 校验。
 - 字体仅保留常用/项目相关字符，有缺字回退的可能；8.52 MiB 仍是比较重的首屏资源，后续可评估按网页字形范围进一步优化。
 
 ## 当前视觉与内容规则

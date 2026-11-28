@@ -6,7 +6,7 @@
 
 1. 用户完成 WOFF2 字体裁剪并上传 GitHub 主分支，文件为 public/fonts/ly-display-v1.woff2（8.52 MiB）；字体上传提交 1d376b9。上传后的 GitHub Actions success。
 2. 已有 AGENTS.md；本轮建立 docs/ai/README.md、STATE.md、DECISIONS.md、HANDOFF.md，用于跨会话复原项目现状、架构决策、最新待办。
-3. 本轮补充字体构建检查，运行 npm run build 时额外核验 WOFF2 文件签名、dist/fonts 复制结果、网页 HTML 字体 CSS/class 引用；具体合并情况以 PR 与 main 为准。
+3. 字体构建检查已建立；后续为解决 Cloudflare Bun 构建失败，调整为 GitHub Actions 独立执行 npm run check:font，生产 npm run build 只运行 Astro。
 4. 统一更新 README、字体说明、部署文档及 CHANGELOG，纠正旧版“尚未上传字体”的过期记录。
 5. 未向私有 LinYuan UE 项目提交代码；此轮只维护公开网站。
 
@@ -30,7 +30,7 @@
 ## 收尾核查清单
 
 - 已改动的实际文件和 PR/commit 可在 main 或 PR 中查到。
-- CI npm run build（含字体校验）与 npm run check 都已通过才写“验证完成”。
+- CI npm run build、npm run check:font 和 npm run check 三项均通过才写“验证完成”。
 - 网站是否真正部署和浏览器是否显示字体，分别记录；不能由 CI 推断。
 - 若本次已经合并 main，更新此文件时只更改确实变化的“待验证”项目。
 

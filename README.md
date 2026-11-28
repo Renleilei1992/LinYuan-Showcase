@@ -21,10 +21,11 @@
     npm install
     npm run dev
     npm run build
+    npm run check:font
     npm run check
     npm run preview
 
-构建输出在 dist。PR 通过 GitHub Actions 对 build 和 check 进行验证。
+构建输出在 dist。GitHub Actions 单独验证 build、check:font 和 check；Cloudflare 的生产构建只运行 Astro。
 
 ## 目录
 

@@ -15,6 +15,7 @@
 | D-009 | 2026-11-28 | “本机字体预览 ?font=black-myth”方案已弃用（superseded by D-006） | V0.3 用生产构建的 WebFont 机制替代 |
 | D-010 | 2026-11-28 | GitHub PR + Astro build/check + Cloudflare 静态部署 | CI 和生产实际访问分开核验，避免只看 GitHub 成功就认为发布成功 |
 | D-011 | 2026-11-28 | 长期项目记忆写入 AGENTS.md + docs/ai/，不依赖聊天上下文 | 多会话、ChatGPT、Codex 可复用，历史可审查，减少重复问答 |
+| D-012 | 2026-11-28 | Cloudflare 生产 build 只执行 Astro；字体校验单独在 GitHub CI 运行 | Cloudflare 使用 Bun，Node 构建后链式校验可能在该环境失败；解耦部署与验证，保留 CI 对字体签名、dist 拷贝和 HTML 引用的检查 |
 
 ## 变更决策的规则
 
@@ -22,5 +23,3 @@
 - 只有用户确实批准或代码实际采用时才将方案列为“已确认”。
 - 不把暂时性的字体大小、版本号、PR 状态等写成长期原则；这些属于 STATE/HANDOFF。
 
-
-| D-012 | 2026-11-28 | Cloudflare 生产 build 只执行 Astro；字体校验单独在 GitHub CI 运行 | Cloudflare 使用 Bun，Node 构建后链式校验可能在该环境失败；解耦部署与验证，保留 CI 对字体签名、dist 拷贝和 HTML 引用的检查 |
