@@ -1,0 +1,47 @@
+/* Display typography. Activated only when the WebFont binary exists at build time.
+ * With no font file uploaded, every page retains the current open-font appearance. */
+body.has-custom-display-font :is(
+  .cinema-hero h1,
+  .cinema-hero-subtitle,
+  .cinema-section-heading h2,
+  .cinema-feature h3,
+  .cinema-world-copy h2,
+  .cinema-archive h3,
+  .section-head h2,
+  .page-intro h1,
+  .article-head h1,
+  .collection-card h2,
+  .collection-card h3,
+  .cinema-tower h3,
+  .split-content h2,
+  .footer-main h2,
+  .prose h2
+) {
+  font-family: "LinYuanBlackMythWeb", var(--serif);
+  font-weight: 400;
+}
+body.has-custom-display-font .cinema-hero h1 {
+  letter-spacing: .075em;
+  line-height: 1.27;
+  max-width: 100%;
+}
+body.has-custom-display-font .cinema-section-heading h2,
+body.has-custom-display-font .page-intro h1,
+body.has-custom-display-font .article-head h1 {
+  letter-spacing: .065em;
+  line-height: 1.45;
+}
+body.has-custom-display-font .cinema-feature h3,
+body.has-custom-display-font .cinema-archive h3,
+body.has-custom-display-font .collection-card h2,
+body.has-custom-display-font .collection-card h3 {
+  letter-spacing: .055em;
+  line-height: 1.5;
+}
+/* Nav, paragraphs, controls and Wiki body text remain in readable UI fonts. */
+@media (max-width: 740px) {
+  body.has-custom-display-font .cinema-hero h1 {
+    letter-spacing: .035em;
+    font-size: clamp(43px, 10.5vw, 68px);
+  }
+}
