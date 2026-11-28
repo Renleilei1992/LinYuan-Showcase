@@ -1,0 +1,25 @@
+---
+interface Props {
+  src: string;
+  /** Retained for compatibility with V0.2 page props; direct WebP image is now committed. */
+  fallback?: string;
+  alt: string;
+  width: number;
+  height: number;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+const { src, alt, width, height, loading = 'lazy', fetchpriority = 'auto' } = Astro.props;
+const className = Astro.props.class ?? '';
+---
+<img
+  {src}
+  class={className}
+  {alt}
+  {width}
+  {height}
+  {loading}
+  {fetchpriority}
+  decoding="async"
+/>

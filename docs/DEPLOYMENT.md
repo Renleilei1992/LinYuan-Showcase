@@ -1,25 +1,36 @@
-# Cloudflare Pages 部署指南
+# Cloudflare 静态站部署与回滚
 
-## 现状
+## 当前已确认状态（2026-11-28）
 
-代码在网站开发分支中；Cloudflare 账号绑定、网站域名、自动构建和生产发布尚未实施或验证。
+项目负责人确认官网已通过 Cloudflare 公开访问：
 
-## 首次部署（项目负责人操作）
+https://linyuan-showcase.renleilei1992.workers.dev/
 
-1. 打开 Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git。
-2. 选择 GitHub 仓库 Renleilei1992/LinYuan-Showcase，绝不授权公开部署私有 LinYuan 游戏源码。
-3. Production branch：main。PR 分支用于预览。
-4. Framework preset：Astro。Build command：npm run build。Build output directory：dist。
-5. 运行环境使用 Node.js >= 22.12；如平台需要，设置 NODE_VERSION。
-6. 部署完成后使用 Cloudflare 提供的 pages.dev 测试地址，检查中文、图像、手机导航、Wiki 详情和 404 页面。
-7. 待正式域名确定后配置域名、站点 URL、canonical 和 sitemap，不提前写死测试域名。
+Cloudflare 控制台中使用 Workers & Pages，生产地址为 workers.dev。这可能使用 Cloudflare 新版 Workers 静态站托管界面，而不是传统 pages.dev 域名。请以现有部署工作流为准，不要为了域名后缀不同重建项目。
 
-纯静态 Astro 无需服务端 Cloudflare adapter。将来若启用服务端渲染、用户注册或 API，需要独立技术评审。
+V0.1 的代码来自 LinYuan-Showcase 的 main 分支。V0.2 的图片已上传到独立 PR 分支，经过 Git Blob SHA 核对和 CI 检查后进入合并部署流程；实际是否已由 Cloudflare 部署需另行确认。
 
-## 发布与回滚
+## 发布流程
 
-- 通过 feature 分支与 PR 审查后合并 main，再触发生产构建。
-- PR 预览不等于正式上线。发生问题时优先回滚到已知可用部署或 revert 提交。
-- 新用户首次构建需要 npm install；首次验证后应提交 package-lock.json 并改用 npm ci 进行可复现部署。
+1. GitHub PR 的网站构建与 Astro 类型检查成功。
+2. 素材来源、图像 alt、概念/实机状态、移动端布局都通过审查。
+3. 由项目负责人确认页面视觉及版权范围。
+4. 合并到 main；等待 Cloudflare 现有 Git 集成自动部署。
+5. 打开首页、世界观、建筑、妖兽、媒体、Wiki，确认图像和中文显示正常。
+6. 如果构建或实际访问异常，回滚到 Cloudflare 上一可用部署，或 revert 对应 Git 提交。
 
-官方参考：https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/
+## 构建参数
+
+- Framework：Astro 静态站。
+- Node：22 或满足 package.json engines 的版本。
+- Build command：npm run build。
+- Output：dist。
+- 不需要数据库、登录系统、服务端 API 或 Zero Trust Access。
+
+## 今后可能的增强
+
+- 上线独立域名后设置 astro.config.mjs 的 site 和 sitemap / canonical。
+- 首次正式整理依赖时提交 package-lock.json，CI 采用 npm ci。
+- CDN / R2 只在图像和视频规模显著增长时考虑。
+
+Cloudflare 官方文档：https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/

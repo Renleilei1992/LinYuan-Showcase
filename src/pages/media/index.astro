@@ -1,15 +1,29 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageHeading from '../../components/PageHeading.astro';
+import CinematicImage from '../../components/CinematicImage.astro';
+const gallery = [
+  {file:'hero-island.webp',fallback:'/illustrations/island.svg',title:'临渊岛 · 主岛全景',type:'项目概念图',alt:'临渊岛石柱群峰与滨海仙门建筑的全景概念画',wide:true},
+  {file:'island-overlook.webp',fallback:'/illustrations/island.svg',title:'临渊岛 · 高阁远望',type:'项目概念图',alt:'修行者在临海高阁远眺群山城池的概念画'},
+  {file:'formation-scene.webp',fallback:'/illustrations/formation.svg',title:'结印投阵 · 阵域',type:'AI 概念延展',alt:'修行者结印，仙门石台上的青白阵法亮起'},
+  {file:'abyss-scene.webp',fallback:'/illustrations/abyss.svg',title:'玄渊 · 妖潮将至',type:'AI 概念延展',alt:'狂风与玄青色灵光覆盖海面和仙门边界'},
+  {file:'tower-fire.webp',fallback:'/illustrations/tower.svg',title:'焚火 · 高塔设计',type:'项目概念图',alt:'高塔顶端燃起火焰的建筑概念图',portrait:true},
+  {file:'tower-metal.webp',fallback:'/illustrations/tower.svg',title:'金系 · 高塔设计',type:'项目概念图',alt:'金色灵光高塔建筑概念图',portrait:true},
+  {file:'tower-lightning.webp',fallback:'/illustrations/tower.svg',title:'雷电 · 高塔设计',type:'项目概念图',alt:'紫色雷电高塔建筑概念图',portrait:true},
+  {file:'tower-ice.webp',fallback:'/illustrations/tower.svg',title:'冰凌 · 高塔设计',type:'项目概念图',alt:'冰蓝灵光高塔建筑概念图',portrait:true},
+];
 ---
-<SiteLayout title="影像资料" description="《临渊封魔录》原创网站视觉示意，未来将收录游戏截图和演示视频。">
-  <PageHeading eyebrow="GALLERY & MEDIA" title="山海留影" description="初版展示网页专用的原创 SVG 意象图。真实 UE 画面、原画与视频将在完成来源和公开审查后陆续补充。" />
+<SiteLayout title="影像资料" description="临渊封魔录的项目概念图、网站视觉延展和后续实机画面展示。">
+  <PageHeading eyebrow="GALLERY & MEDIA" title="山海留影" description="从群峰远眺到仙门灵塔：概念图描绘世界方向，实机表现将在完成制作与审查后单独收录。" />
   <div class="content-area container">
-    <div class="media-grid">
-      <figure class="visual-panel" style="margin:0"><img src="/illustrations/island.svg" width="1600" height="950" alt="原创仙岛网站插画" /><figcaption class="visual-label">01 / 临渊群峰 · 网站示意</figcaption></figure>
-      <figure class="visual-panel" style="margin:0"><img src="/illustrations/formation.svg" width="900" height="620" alt="原创阵法网站插画" /><figcaption class="visual-label">02 / 结印阵域 · 网站示意</figcaption></figure>
-      <figure class="visual-panel" style="margin:0"><img src="/illustrations/tower.svg" width="900" height="620" alt="原创仙门防御塔网站插画" /><figcaption class="visual-label">03 / 灵塔镇守 · 网站示意</figcaption></figure>
+    <div class="notice">本页均为概念视觉素材，不是 Unreal Engine 5 实机截图。AI 延展图不代表游戏场景、角色或敌人已经制作完成；第三方原始资源不在本站分发。</div>
+    <div class="cinema-gallery">
+      {gallery.map((item) => <figure class:list={['cinema-gallery-item', {large: item.wide, portrait:item.portrait}]}>
+        <CinematicImage src={'/media/v02/' + item.file} fallback={item.fallback}
+          alt={item.alt} width={1600} height={900}/>
+        <figcaption><span>{item.title}</span><span>{item.type}</span></figcaption>
+      </figure>)}
     </div>
-    <div class="notice">媒体中心目前没有经过审核的游戏实机截图、供应商资产原图或视频。所有已展示插画均为网站独立绘制的 SVG 概念图。</div>
+    <p class="cinema-note">影像库将持续更新。正式截图、视频与 UE 渲染图会单独标注来源、版本与资源许可。</p>
   </div>
 </SiteLayout>

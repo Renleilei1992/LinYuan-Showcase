@@ -1,75 +1,130 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import CinematicImage from '../components/CinematicImage.astro';
 ---
 <SiteLayout title="首页">
-  <section class="hero" aria-labelledby="hero-title">
-    <img class="hero-art" src="/illustrations/island.svg" width="1600" height="950" alt="原创网页示意画：海中石柱山峰上的仙门楼阁" fetchpriority="high" />
-    <div class="container hero-content">
-      <p class="hero-kicker">ORIENTAL FANTASY · DEFENSE RPG</p>
+  <section class="cinema-hero" aria-labelledby="hero-title">
+    <CinematicImage src="/media/v02/hero-island.webp" fallback="/illustrations/island.svg"
+      alt="临渊岛概念画：万仞石柱峰自海上拔起，仙门建筑沿山而建" class="cinema-hero-image"
+      width={2048} height={1152} loading="eager" fetchpriority="high" />
+    <div class="container cinema-hero-content">
+      <p class="cinema-hero-kicker">ORIENTAL FANTASY · DEFENSE RPG</p>
       <h1 id="hero-title">临渊封魔录</h1>
-      <p class="hero-subtitle">临渊而立 · 结阵封魔</p>
-      <p class="hero-copy">孤岛临渊，仙门镇守。以修行者之身亲赴战场，结印投阵、协同灵塔，在汹涌妖潮之中守住最后一道防线。</p>
+      <p class="cinema-hero-subtitle">临渊而立 · 结阵封魔</p>
+      <p class="cinema-hero-copy">亲赴战场，结印投阵；以灵塔守御群峰，于玄渊妖潮中守住最后一道防线。一段修仙与守城交织的独立游戏旅程，正在展开。</p>
       <div class="actions">
-        <a href="/world/" class="btn btn-primary">走进临渊世界　↗</a>
-        <a href="/wiki/" class="btn btn-secondary">探索游戏百科　→</a>
+        <a href="/world/" class="btn btn-primary">探索临渊世界　↗</a>
+        <a href="/wiki/" class="btn btn-secondary">翻阅游戏百科　→</a>
       </div>
-      <p class="hero-footnote">独立开发中 · 当前为游戏概念展示网站 · 视觉插画为网站原创示意</p>
+      <p class="cinema-hero-meta">UE5 · 开发中　 / 　场景概念图 · 非游戏实机</p>
     </div>
-    <div class="hero-mark" aria-hidden="true">镇渊 · 守界 · 归一</div>
+    <div class="cinema-scroll" aria-hidden="true">SCROLL TO EXPLORE</div>
   </section>
 
-  <aside class="intro-band" aria-label="游戏简介">
-    <div class="container band-content">
-      <span>一念成阵 · 千峰为守</span>
-      <p>第三人称战斗 × 阵法布局 × 防御塔协同 × 修仙探索</p>
+  <div class="cinema-band" aria-label="游戏核心特色">
+    <div class="container cinema-tagline">
+      <span>亲赴战场 · 修行者战斗</span>
+      <span>结印投阵 · 改变战局</span>
+      <span>灵塔协同 · 守御防线</span>
+      <span>山海临渊 · 探索仙门</span>
     </div>
-  </aside>
+  </div>
 
-  <section class="section container" aria-labelledby="feature-title">
-    <div class="section-head">
-      <span class="eyebrow">A WORLD TO DEFEND</span>
-      <h2 id="feature-title">以一岛为界，守一方天地</h2>
-      <p>从修行者的战斗，到防御塔与阵法相互呼应。临渊的每一处设计，都围绕“亲自参战的守城体验”展开。</p>
+  <section class="cinema-section container" aria-labelledby="feature-title">
+    <div class="cinema-section-heading">
+      <div class="cinema-lede">
+        <span class="eyebrow">A WORLD TO DEFEND</span>
+        <h2 id="feature-title">一念成阵，万峰为守</h2>
+        <p>这不是远离战场的塔防。修行者的身法、投阵时机与灵塔联防，在妖潮逼近时共同决定守城的节奏。</p>
+      </div>
+      <span class="ornament" aria-hidden="true">◇ ─ ◇</span>
     </div>
-    <div class="feature-grid">
-      <a href="/wiki/formation-domain/" class="feature-card">
-        <img class="feature-image" src="/illustrations/formation.svg" width="900" height="620" loading="lazy" alt="青白阵纹的原创阵法示意图" />
-        <div class="feature-body"><span class="card-index">01 / FORMATIONS</span><h3>结印 · 投阵</h3><p>以阵令投向战场，阵旗展开后构筑临时阵域，改变局部战场态势。</p><span class="more">了解阵法</span></div>
+    <div class="cinema-features">
+      <a href="/wiki/formation-domain/" class="cinema-feature">
+        <CinematicImage src="/media/v02/formation-scene.webp" fallback="/illustrations/formation.svg"
+          alt="概念延展：修行者在石台结印，青白阵域于仙门山城前展开"
+          width={1536} height={500}/>
+        <div class="cinema-feature-content">
+          <span class="cinema-feature-index">01 / FORMATIONS</span>
+          <h3>结印 · 投阵</h3>
+          <p>一念落阵，改变局部战场。选择落点、投出阵令，让阵域与角色战斗互相呼应。</p>
+          <span class="more">了解阵法机制</span>
+        </div>
       </a>
-      <a href="/buildings/" class="feature-card">
-        <img class="feature-image" src="/illustrations/tower.svg" width="900" height="620" loading="lazy" alt="白石青瓦防御塔与灵光的原创示意图" />
-        <div class="feature-body"><span class="card-index">02 / DEFENSE</span><h3>灵塔 · 镇守</h3><p>陨石塔、折射光棱塔与镇渊台，共同组成可协作的防线。</p><span class="more">探索仙门建筑</span></div>
+      <a href="/buildings/" class="cinema-feature">
+        <CinematicImage src="/media/v02/tower-metal.webp" fallback="/illustrations/tower.svg"
+          alt="概念设计：白石青瓦的高耸仙门防御塔，塔顶金色灵光汇聚"
+          width={1086} height={1448}/>
+        <div class="cinema-feature-content">
+          <span class="cinema-feature-index">02 / DEFENSE</span>
+          <h3>灵塔 · 镇守</h3>
+          <p>塔网与阵法共同抵御来敌。四系塔型视觉方案正在探索，最终功能与外观尚未定稿。</p>
+          <span class="more">探索仙门建筑</span>
+        </div>
       </a>
-      <a href="/bestiary/" class="feature-card">
-        <img class="feature-image" src="/illustrations/abyss.svg" width="900" height="620" loading="lazy" alt="玄渊中水灵轮廓的原创意象插画" />
-        <div class="feature-body"><span class="card-index">03 / ABYSS</span><h3>玄渊 · 妖潮</h3><p>不同形态的敌人逼近防线，修行者的选择决定守城节奏。</p><span class="more">前往妖兽图鉴</span></div>
+      <a href="/bestiary/" class="cinema-feature">
+        <CinematicImage src="/media/v02/abyss-scene.webp" fallback="/illustrations/abyss.svg"
+          alt="概念延展：临渊岛远处的海天被巨大的玄青风暴覆盖，海面泛起异光"
+          width={1536} height={500}/>
+        <div class="cinema-feature-content">
+          <span class="cinema-feature-index">03 / ABYSS</span>
+          <h3>玄渊 · 妖潮</h3>
+          <p>海雾之下，未知的威胁正逼近群峰。妖兽原型与敌潮体系仍在逐步建立。</p>
+          <span class="more">进入妖兽图鉴</span>
+        </div>
       </a>
     </div>
+    <p class="cinema-note">视觉标注：概念原画 / AI 概念延展 / 塔型方案均非 UE5 游戏实机或已确认内容。</p>
   </section>
 
-  <section class="section container" aria-labelledby="world-title">
-    <div class="split-showcase">
-      <img src="/illustrations/island.svg" width="1600" height="950" loading="lazy" alt="海中仙门岛屿场景设计示意" />
-      <div class="split-content">
+  <div class="container"><div class="cinema-divider"></div></div>
+
+  <section class="cinema-section container" aria-labelledby="world-title">
+    <div class="cinema-world">
+      <div class="cinema-world-image">
+        <CinematicImage src="/media/v02/island-overlook.webp" fallback="/illustrations/island.svg"
+          alt="临渊岛观景概念图：修行者站在高阁上，远望海中群峰和仙门城池"
+          width={2048} height={1152}/>
+        <span class="cinema-media-label">临渊岛 · 概念原画 / CONCEPT ART</span>
+      </div>
+      <div class="cinema-world-copy">
         <span class="eyebrow">ISLAND OF LINYUAN</span>
         <h2 id="world-title">山海之间，仙门所立</h2>
-        <p>临渊岛以海面孤峰、层叠山台与沿山中轴线组织的仙门聚落为视觉核心。险峻的地势，不仅塑造世界气质，也为防守与探索提供独特空间。</p>
-        <p>关于岛屿、镇渊之地与仙门的更多故事，将随着开发逐步公开。</p>
-        <a href="/world/" class="btn btn-secondary">阅读世界观　→</a>
+        <p>海中石峰拔地而起，山道穿行于雾瀑与楼阁之间。仙门依山而建，防线沿群峰展开。</p>
+        <p>岛屿仍在地形、建筑和关卡设计阶段，但这里已经有了属于自己的轮廓。</p>
+        <a href="/world/" class="btn btn-secondary">走进临渊岛　→</a>
       </div>
     </div>
   </section>
 
-  <section class="section container" aria-labelledby="explore-title">
-    <div class="section-head">
-      <span class="eyebrow">EXPLORE THE ARCHIVES</span>
-      <h2 id="explore-title">临渊志 · 仙门藏卷</h2>
-      <p>这里记录游戏设定、机制、角色与开发中的世界。每个条目都会区分概念、原型和已经确认的内容。</p>
+  <section class="cinema-section container" aria-labelledby="archive-title">
+    <div class="cinema-section-heading">
+      <div>
+        <span class="eyebrow">EXPLORE THE ARCHIVES</span>
+        <h2 id="archive-title">临渊志 · 仙门藏卷</h2>
+        <p class="muted">世界观、人物、妖兽和玩法，将随着真实开发进展逐卷公开。</p>
+      </div>
+      <a class="btn btn-secondary" href="/media/">前往影像馆　→</a>
     </div>
-    <div class="collection-grid">
-      <a class="collection-card" href="/characters/"><span class="eyebrow">CHARACTERS</span><h3>修行者图鉴</h3><p>职业原型、修行定位和未来的角色故事。</p><span class="more">进入图鉴</span></a>
-      <a class="collection-card" href="/wiki/"><span class="eyebrow">WIKI & SYSTEMS</span><h3>仙门百科</h3><p>结印投阵、战斗、设施与数值概念。</p><span class="more">翻阅藏卷</span></a>
-      <a class="collection-card" href="/devlog/"><span class="eyebrow">DEVELOPMENT LOG</span><h3>开发纪事</h3><p>从 M0 原型走向可玩游戏的探索记录。</p><span class="more">阅读开发日志</span></a>
+    <div class="cinema-archive">
+      <a href="/characters/">
+        <span class="eyebrow">CHARACTERS</span>
+        <h3>修行者图鉴</h3>
+        <p>从弓修、剑修到法修，探寻不同修行者的战斗定位、成长方向与角色故事。</p>
+        <span class="more">查看修行者</span>
+      </a>
+      <a href="/wiki/">
+        <span class="eyebrow">WIKI & SYSTEMS</span>
+        <h3>仙门百科</h3>
+        <p>结印投阵、塔网与战斗机制。用条目记录已确认事实、原型概念与未来设定。</p>
+        <span class="more">翻阅百科</span>
+      </a>
+      <a href="/devlog/">
+        <span class="eyebrow">DEVELOPMENT JOURNAL</span>
+        <h3>开发纪事</h3>
+        <p>从灰盒原型到可玩世界，记录临渊封魔录真实推进的每一步。</p>
+        <span class="more">阅读开发日志</span>
+      </a>
     </div>
   </section>
 </SiteLayout>
