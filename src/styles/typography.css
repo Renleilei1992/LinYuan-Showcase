@@ -1,15 +1,48 @@
-/* Display typography. Activated only when the WebFont binary exists at build time.
- * With no font file uploaded, every page retains the current open-font appearance. */
+/*
+ * LinYuan typography system V0.3.5
+ *
+ * 1. LYDisplay (local, project font): primary brand and first-level display headings.
+ * 2. LXGW WenKai GB (OFL, Unicode-range webfont): narrative/subtitle/card headings.
+ * 3. Noto Sans SC (Google Fonts, OFL): body copy and functional UI.
+ * 4. Noto Serif SC (Google Fonts, OFL): restrained printed/bookish accents.
+ *
+ * Never replace long paragraphs with brush calligraphy. Every online font
+ * has local/system fallbacks when a third-party CDN cannot be reached.
+ */
+
+/* Strong calligraphy is deliberately limited to high-impact display titles. */
 body.has-custom-display-font :is(
   .cinema-hero h1,
-  .cinema-hero-subtitle,
   .cinema-section-heading h2,
-  .cinema-feature h3,
+  .page-intro h1,
+  .article-head h1
+) {
+  font-family: "LYDisplay", var(--serif);
+  font-weight: 400;
+}
+
+body.has-custom-display-font .cinema-hero h1 {
+  letter-spacing: .075em;
+  line-height: 1.27;
+  max-width: 100%;
+}
+
+body.has-custom-display-font :is(
+  .cinema-section-heading h2,
+  .page-intro h1,
+  .article-head h1
+) {
+  letter-spacing: .06em;
+  line-height: 1.43;
+}
+
+/* Milder handwritten tone for lore, supporting headlines and names. */
+body :is(
+  .cinema-hero-subtitle,
   .cinema-world-copy h2,
+  .cinema-feature h3,
   .cinema-archive h3,
   .section-head h2,
-  .page-intro h1,
-  .article-head h1,
   .collection-card h2,
   .collection-card h3,
   .cinema-tower h3,
@@ -17,31 +50,71 @@ body.has-custom-display-font :is(
   .footer-main h2,
   .prose h2
 ) {
-  font-family: "LYDisplay", var(--serif);
+  font-family: var(--literary);
   font-weight: 400;
 }
-body.has-custom-display-font .cinema-hero h1 {
-  letter-spacing: .075em;
-  line-height: 1.27;
-  max-width: 100%;
+
+body .cinema-hero-subtitle {
+  letter-spacing: .22em;
+  line-height: 1.6;
 }
-body.has-custom-display-font .cinema-section-heading h2,
-body.has-custom-display-font .page-intro h1,
-body.has-custom-display-font .article-head h1 {
-  letter-spacing: .065em;
-  line-height: 1.45;
-}
-body.has-custom-display-font .cinema-feature h3,
-body.has-custom-display-font .cinema-archive h3,
-body.has-custom-display-font .collection-card h2,
-body.has-custom-display-font .collection-card h3 {
+
+body :is(
+  .cinema-feature h3,
+  .cinema-archive h3,
+  .collection-card h2,
+  .collection-card h3
+) {
   letter-spacing: .055em;
+  line-height: 1.55;
+}
+
+/* Legible functional typography should not compete with artistic headings. */
+body :is(
+  .nav-link,
+  .btn,
+  .cinema-tagline span,
+  .footer-links,
+  .cinema-feature p,
+  .cinema-archive p,
+  .cinema-world-copy p,
+  .collection-card p,
+  .page-intro > p,
+  .prose p
+) {
+  font-family: var(--sans);
+}
+
+body .nav-link {
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+body .cinema-tagline span {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: .045em;
+}
+
+body .cinema-world-copy h2 {
+  letter-spacing: .07em;
   line-height: 1.5;
 }
-/* Nav, paragraphs, controls and Wiki body text remain in readable UI fonts. */
+
+body .footer-main h2 {
+  font-size: clamp(21px, 2.5vw, 28px);
+}
+
 @media (max-width: 740px) {
   body.has-custom-display-font .cinema-hero h1 {
     letter-spacing: .035em;
     font-size: clamp(43px, 10.5vw, 68px);
+  }
+  body .cinema-hero-subtitle {
+    letter-spacing: .1em;
+  }
+  body .cinema-tagline span {
+    font-size: 12px;
   }
 }

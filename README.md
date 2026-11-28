@@ -59,3 +59,8 @@
 - docs/ai/STATE.md 记录目前已验证的状态，docs/ai/DECISIONS.md 记录长期决策。
 - docs/ai/HANDOFF.md 是下一会话交接信息，新会话优先阅读。
 - 构建命令：npm run build；字体检查：npm run check:font；类型检查：npm run check。GitHub CI 独立运行三项，Cloudflare 只负责 Astro 构建。GitHub 与 Cloudflare 实际部署应分别核验；详见 docs/DEPLOYMENT.md。
+
+
+## V0.3.5 字体层级
+
+首页游戏主标题与重要一级标题保持本地 LYDisplay；文学化副标题、世界观和卡片标题使用 LXGW WenKai GB（霞鹜文楷 GB）分包字体；正文、导航和按钮使用 Noto Sans SC。少量印刷风格元素保留 Noto Serif SC。无需额外上传字体文件；第三方 CDN 失效时有系统回退。详情见 [docs/FONT_LICENSES.md](docs/FONT_LICENSES.md)。

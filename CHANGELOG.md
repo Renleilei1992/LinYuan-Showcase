@@ -1,5 +1,14 @@
 # 网站更新记录
 
+## V0.3.5 · 官网字体层级优化（2026-11-28）
+
+- 用户确认自建 LYDisplay 字体已在 Cloudflare 正式生效，保留其作为主标题和重要大标题。
+- 新增霞鹜文楷 GB 的分包 WebFont，用于仙侠副标题、世界观、卡片和叙事性栏目标题；保留系统楷体与 Noto Serif SC 后备。
+- 正文、导航和按钮统一优先使用 Noto Sans SC，保持清晰阅读；少量品牌与书卷元素仍使用 Noto Serif SC。
+- 移除不再使用的 Ma Shan Zheng 字体请求，避免额外加载完整书法字体；简化 LYDisplay 使用范围。
+- 采用固定版本 jsDelivr 字体样式文件，未增加新的字体二进制资源或修改 Cloudflare 构建流程。
+- 最新线上视觉及字体 CDN 请求仍需发布后人工确认。
+
 ## V0.3.4 · 修复 Cloudflare WebFont 未加载（2026-11-28）
 
 - 依据线上 Network 截图发现网页未请求 ly-display CSS/WOFF2，尽管 GitHub CI 和 Cloudflare 部署已成功。

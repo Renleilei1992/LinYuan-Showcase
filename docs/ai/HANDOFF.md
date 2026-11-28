@@ -51,3 +51,11 @@
 根因定位到 SiteLayout 通过 `process.cwd()/public/fonts` 的 existsSync 判断是否输出字体 link/class。GitHub 构建和 Cloudflare Workers 适配器环境不同，可能导致漏输出。已实施修复：强制静态引用已有 WOFF2 和 CSS、固定启用 class，并加强 CI HTML 字体引用验证。
 
 新会话最高优先级：确认含修复的 main 已由 Cloudflare 部署，再在 Chrome Network 过滤 `ly-display`，确认 CSS 与 WOFF2 返回 200；选中首页 H1 查看 Computed 的字体与 Rendered Fonts，确认实际为 LYDisplay。若请求仍不存在，核对 Cloudflare 实际绑定的 Git commit 和被访问的 workers.dev 域名是否与当前 GitHub 仓库一致。
+
+
+## 追加交接：V0.3.5 字体层级（2026-11-28）
+
+- 用户已经确认 LYDisplay 在 Cloudflare 实际生效，且目前主标题字形基本符合预期；V0.3.4 的字体问题已解决。
+- 本次按用户同意的方案，把字体层级改为：LYDisplay（少量一级大标题） + LXGW WenKai GB（仙侠副标题/卡片/叙事栏目） + Noto Sans SC（正文和 UI）；Noto Serif SC 保留少量元素。
+- 不修改 LYDisplay 原始 8.52 MiB WOFF2；不需要用户额外安装字体，也不需要转换或上传。
+- 下一步最高优先级：在 Cloudflare 部署新版后，核对 jsDelivr 霞鹜文楷 GB 的样式表加载、Google Fonts Noto Sans SC 的加载、首页字形层级、移动端断行和页面速度。若 CDN 不可用，考虑回退或自托管开源字体分包。
