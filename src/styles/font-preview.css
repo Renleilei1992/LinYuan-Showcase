@@ -1,0 +1,57 @@
+/* Local-only opt-in preview: no font files, no remote proprietary font requests. */
+@font-face {
+  font-family: "LinYuanBlackMythLocal";
+  src: local("HYBlackMyth U"),
+       local("HYBlackMythU"),
+       local("HYBlackMyth U Regular"),
+       local("汉仪黑神话 U"),
+       local("汉仪黑神话U"),
+       local("汉仪黑神话");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+html[data-font-preview="black-myth"] .cinema-hero h1,
+html[data-font-preview="black-myth"] .cinema-section-heading h2,
+html[data-font-preview="black-myth"] .cinema-feature h3,
+html[data-font-preview="black-myth"] .cinema-world-copy h2,
+html[data-font-preview="black-myth"] .cinema-archive h3,
+html[data-font-preview="black-myth"] .section-head h2,
+html[data-font-preview="black-myth"] .page-intro h1,
+html[data-font-preview="black-myth"] .collection-card h2,
+html[data-font-preview="black-myth"] .collection-card h3,
+html[data-font-preview="black-myth"] .cinema-tower h3 {
+  font-family: "LinYuanBlackMythLocal", var(--brush), serif;
+  font-weight: 400;
+  letter-spacing: .065em;
+}
+html[data-font-preview="black-myth"] .cinema-hero h1 {
+  letter-spacing: .09em;
+  line-height: 1.34;
+}
+html[data-font-preview="black-myth"] .cinema-feature h3,
+html[data-font-preview="black-myth"] .cinema-archive h3 { line-height: 1.5; }
+.font-preview-panel {
+  position: fixed;
+  z-index: 500;
+  bottom: 18px;
+  right: 18px;
+  width: min(390px, calc(100vw - 36px));
+  padding: 17px 20px;
+  background: #0a212aef;
+  color: #f3eddd;
+  border: 1px solid #cbb17c;
+  box-shadow: 0 9px 40px #0009;
+  backdrop-filter: blur(14px);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.font-preview-panel[hidden] { display: none; }
+.font-preview-panel strong { font-size: 14px; }
+.font-preview-panel p { color: #d1dad5; margin: 8px 0 11px; line-height: 1.7; }
+.font-preview-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.font-preview-actions a { color: #e4c38c; font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 740px) {
+  .font-preview-panel { bottom: 10px; right: 10px; width: calc(100vw - 20px); }
+  html[data-font-preview="black-myth"] .cinema-hero h1 { letter-spacing: .045em; }
+}
