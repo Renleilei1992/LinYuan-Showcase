@@ -1,0 +1,37 @@
+<!-- Opt-in preview of a licensed, locally installed font: NO font files are hosted. -->
+<div class="font-preview-panel" id="font-preview-panel" hidden role="status" aria-live="polite">
+  <strong>汉仪黑神话 · 本机字体预览</strong>
+  <p id="font-preview-message">正在检测本机字体…</p>
+  <div class="font-preview-actions">
+    <a id="font-preview-exit" href="/">退出预览</a>
+    <a href="https://www.hanyi.com.cn/productdetail?id=86870&type=0" target="_blank" rel="noopener noreferrer">汉仪官方字体页 ↗</a>
+  </div>
+</div>
+<script is:inline>
+  (async function () {
+    if (new URLSearchParams(window.location.search).get('font') !== 'black-myth') return;
+    const panel = document.getElementById('font-preview-panel');
+    const message = document.getElementById('font-preview-message');
+    const exit = document.getElementById('font-preview-exit');
+    if (!panel || !message || !exit) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete('font');
+    exit.href = url.pathname + url.search + url.hash;
+    panel.hidden = false;
+    if (!('fonts' in document)) {
+      message.textContent = '此浏览器不支持本地字体检测，普通网页字体保持不变。';
+      return;
+    }
+    try {
+      const fonts = await document.fonts.load('40px "LinYuanBlackMythLocal"', '临渊封魔录');
+      if (fonts.length) {
+        document.documentElement.dataset.fontPreview = 'black-myth';
+        message.textContent = '已启用本机字体：主标题、栏目标题与卡片标题。正文和导航保持易读字体。';
+      } else {
+        message.textContent = '未检测到汉仪黑神话 U。请使用汉仪官方提供的个人体验字体，在本机安装后刷新。';
+      }
+    } catch {
+      message.textContent = '无法加载本机汉仪黑神话 U，请检查字体安装并重新打开浏览器。';
+    }
+  })();
+</script>

@@ -1,8 +1,10 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import LocalFontPreview from '../components/LocalFontPreview.astro';
 import '../styles/global.css';
 import '../styles/cinematic.css';
+import '../styles/font-preview.css';
 
 interface Props {
   title: string;
@@ -34,5 +36,6 @@ const fullTitle = title === '首页' ? '临渊封魔录｜临渊而立 · 结阵
     <Header />
     <main id="main"><slot /></main>
     <Footer />
+    <LocalFontPreview />
   </body>
 </html>
