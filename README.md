@@ -42,4 +42,4 @@
 
 ## 许可
 
-仓库初始的 MIT LICENSE 保持不变，其对原创世界观、文字和美术的覆盖范围仍需要负责人明确。不得将第三方授权视作 MIT 授权；参考 docs/PUBLISHING_POLICY.md。
+本站采用分层许可：网站软件代码遵循 [MIT](LICENSE-CODE.md)，原创游戏世界观、文字、角色、图鉴和图像等内容默认保留权利；第三方资源依其自身授权。详见 [LICENSE](LICENSE)、[发布规范](docs/PUBLISHING_POLICY.md) 与 [字体来源](docs/FONT_LICENSES.md)。

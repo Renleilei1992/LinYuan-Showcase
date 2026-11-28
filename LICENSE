@@ -1,21 +1,40 @@
-MIT License
-
+LinYuan-Showcase — License and Content Notice
 Copyright (c) 2026 Renleilei_Johnny
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This repository contains both website software and original game-related
+creative content. It is NOT an open-source release of the game "临渊封魔录".
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. SOFTWARE SOURCE CODE — MIT LICENSE
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The original website software code and build configuration are licensed
+under the MIT License reproduced in LICENSE-CODE.md. This includes the
+Astro components, layout implementations, CSS, TypeScript, scripts and
+software build configuration, but excludes independently protected game
+writing, illustrations and other creative material embedded in these files.
+
+2. GAME, STORY, TEXT AND VISUAL CONTENT — ALL RIGHTS RESERVED
+
+Unless explicitly stated otherwise, all original game-related materials
+are NOT licensed under MIT. This includes the fictional universe, story,
+lore, characters, designs, game-related articles, narrative text, concept
+illustrations, images, renders, screenshots, video, audio and logos.
+
+Copyright (c) 2026 Renleilei_Johnny and/or applicable rights holders.
+All rights reserved. Normal website viewing and incidental browser caching
+are permitted. No broader right to extract, redistribute, republish,
+commercialize, or adapt these materials is granted by this repository.
+
+3. THIRD-PARTY CONTENT
+
+Third-party assets and fonts remain governed by their own licenses.
+Permission to display an asset here does not grant visitors permission
+to redistribute the underlying asset. See docs/ASSET_PROVENANCE.md and
+docs/FONT_LICENSES.md.
+
+4. PRIOR REVISIONS
+
+The new split licensing notice applies to future distributions under this
+notice. It does not retroactively cancel permissions validly granted in
+earlier revisions of this repository.
+
+For additional permissions, contact the repository maintainer.
