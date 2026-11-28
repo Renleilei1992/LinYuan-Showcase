@@ -1,0 +1,35 @@
+# LinYuan-Showcase · 新会话交接
+
+截至 2026-11-28 本轮收尾。该文件提供下一会话的最短工作上下文；事实基准始终是 GitHub main 最新文件和 Actions，不以此文件代替实时检查。
+
+## 本轮已完成的确定事项
+
+1. 用户完成 WOFF2 字体裁剪并上传 GitHub 主分支，文件为 public/fonts/ly-display-v1.woff2（8.52 MiB）；字体上传提交 1d376b9。上传后的 GitHub Actions success。
+2. 已有 AGENTS.md；本轮建立 docs/ai/README.md、STATE.md、DECISIONS.md、HANDOFF.md，用于跨会话复原项目现状、架构决策、最新待办。
+3. 本轮补充字体构建检查，运行 npm run build 时额外核验 WOFF2 文件签名、dist/fonts 复制结果、网页 HTML 字体 CSS/class 引用；具体合并情况以 PR 与 main 为准。
+4. 统一更新 README、字体说明、部署文档及 CHANGELOG，纠正旧版“尚未上传字体”的过期记录。
+5. 未向私有 LinYuan UE 项目提交代码；此轮只维护公开网站。
+
+## 还未独立验证的事项
+
+- Cloudflare 线上是否已经同步最新含字体的构建，本轮外部浏览工具无法访问该 Workers 页面，不能把 GitHub Actions 成功等同于线上验证。
+- Chrome/Edge Network 中 /fonts/ly-display-v1.woff2 是否 200、Content-Type 是否正确、标题 Computed font-family 实际是否为 LYDisplay。
+- 手机屏幕和 PC 屏幕上书法标题是否溢出、是否有缺字、是否存在首屏大文件造成的可见加载延迟。
+- FontTools 子集化未用 --site 扫描当前源码。已保留较多常用汉字，但可能遗漏罕见项目专用字。
+
+## 下一会话优先级（建议）
+
+1. 取得负责人最新官网截图，检查字体是否真正显示、首屏布局和响应式显示；有异常直接改 Astro/CSS 并 PR。
+2. 评估字体体积和字符覆盖：8.52 MiB 较重，必要时按官网实际标题字集 + GB2312 常用/扩展档重建字体、验证缺字。不得未经请求改动已上传二进制。
+3. 若当前官网视觉满意，继续推进角色、建筑/玩法、妖兽 Wiki 的已确认内容和更完整的游戏视觉素材，始终区分概念与实机。
+
+## 开始新会话时可以直接发
+
+“继续 LinYuan-Showcase。请从 GitHub 读取 AGENTS.md、docs/ai/README.md、docs/ai/STATE.md、docs/ai/HANDOFF.md、docs/ai/DECISIONS.md，检查 main 最新提交和 Actions，按 HANDOFF 的优先级继续。不要再重复问已经确定的技术栈、设计方向和字体接入方案；本轮修改结束时同步记忆文档。”
+
+## 收尾核查清单
+
+- 已改动的实际文件和 PR/commit 可在 main 或 PR 中查到。
+- CI npm run build（含字体校验）与 npm run check 都已通过才写“验证完成”。
+- 网站是否真正部署和浏览器是否显示字体，分别记录；不能由 CI 推断。
+- 若本次已经合并 main，更新此文件时只更改确实变化的“待验证”项目。
