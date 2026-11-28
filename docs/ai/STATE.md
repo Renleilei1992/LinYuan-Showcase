@@ -1,0 +1,46 @@
+# LinYuan-Showcase · 当前状态快照
+
+核对日期：2026-11-28（Asia/Singapore / UTC+08）。
+状态来源：GitHub 公开仓库 main、仓库文件树、GitHub Actions；部署外观来自负责人此前提供的网站截图。此处是当前状态，不是不可变历史，发生变更应更新。
+
+## 项目与发布
+
+- 仓库：Renleilei1992/LinYuan-Showcase（公开）。
+- 产品：UE5 独立游戏《临渊封魔录》的官网和公开内容资料库，游戏工程为另外的私有仓库 LinYuan。
+- 技术：Astro 7 + TypeScript + MDX/Content Collections；Node >= 22.12；静态产物 dist。
+- 已有入口：首页、/world/、/characters/、/bestiary/、/buildings/、/wiki/、/media/、/devlog/，以及 Wiki/日志明细页。
+- 主要公开展示：临渊岛双场景概念图、四张高塔外观概念图、AI 阵法/玄渊延展画面（合计 8 张 WebP），都按性质标记，非 UE 实机。
+- Cloudflare：项目负责人已通过网站截图确认较早的 V0.2 / V0.2.1 页面部署成功，采用 Workers 静态站部署；main 的 GitHub 推送会进入既有 Cloudflare 构建流程。现有文档记录的访问地址为 https://linyuan-showcase.renleilei1992.workers.dev/ ，实际域名以后以 Cloudflare 控制台为准。
+
+## 当前字体情况（2026-11-28 已核对）
+
+- main 上已有 public/fonts/ly-display-v1.woff2；对应上传提交 1d376b9ed990bf03ad305e5605c3564ef2b39672（feat: add font files）。
+- 实际 Git blob 文件大小 8,935,480 字节，约 8.52 MiB；SHA d557f7dfbef26ba99bf98cc95b784f71d0d26763。
+- 用户使用 FontTools 子集化得到文件：原 TTF 72.41 MiB，GB2312 常用档+扩展字符请求 3,929，源字体支持 3,927，源字体本身缺 2 字。用户本次未提供 --site，日志显示 Project files scanned: 0。
+- 前端 src/layouts/SiteLayout.astro 构建时检测 public/fonts 下的 .woff2/.otf/.ttf，优先 WOFF2；启用 public/fonts/ly-display-woff2.css 和 body.has-custom-display-font。
+- src/styles/typography.css 为 LYDisplay 设置主标题、区块/卡片和文章标题；长段正文、导航和按钮仍使用可读字体。
+- 字体文件已进入 main；该上传提交的 GitHub Actions (run 46137702961) 已成功完成。此结论是 CI/build 层面的，不是独立浏览器视觉验收。
+- 本轮增加 scripts/check-display-font.mjs，在 npm run build 之后验证文件签名、静态复制结果和 HTML 引用。其通过状态以合并后的 GitHub Actions 为准。
+- 字体仅保留常用/项目相关字符，有缺字回退的可能；8.52 MiB 仍是比较重的首屏资源，后续可评估按网页字形范围进一步优化。
+
+## 当前视觉与内容规则
+
+- 主方向：东方仙侠、石柱群山海岛、白石/玉石、深青瓦、古木、克制金饰和青白灵光；偏庄重精简，不做西幻或过度纹样。
+- 站点以“电影感概念美术 + 资料阅读”双层结构呈现；主页/世界观偏画面，Wiki/日志偏可读性。
+- 游戏设定和原型必须区分 concept / prototype / confirmed；不将四塔火金雷冰视觉方案称作已经实现的四套玩法。
+- 网站软件代码使用 MIT（LICENSE-CODE.md），游戏相关原创内容默认保留权利（LICENSE）；第三方内容按其协议。
+
+## 验证状态
+
+| 检查项 | 最近已知结果 |
+| --- | --- |
+| GitHub font 上传 | main 已存在对应 WOFF2，已核对 blob 大小与名称 |
+| 上传提交 CI | GitHub Actions success |
+| 字体构建检查脚本 | 已加入本轮代码；以本轮 PR CI 为准 |
+| Cloudflare 最新字体版本 | 本轮无法独立访问/核验 Workers 实际返回，待浏览器确认 |
+| 桌面与手机端字体视觉 | 仍待新截图验收 |
+| 全站字符覆盖 | 未做自动化覆盖测试；子集化本次未扫描网站源码 |
+
+## 接续时注意
+
+不要将旧“未上传字体”“仅本机字体预览”的记载视为最新状态；V0.2.2 本机预览已被 V0.3 正式接入替代。详细下一步见 HANDOFF.md。

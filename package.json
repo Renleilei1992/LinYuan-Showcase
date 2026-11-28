@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-display-font.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "check:font": "node scripts/check-display-font.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

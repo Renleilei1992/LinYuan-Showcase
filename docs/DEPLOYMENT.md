@@ -1,36 +1,29 @@
 # Cloudflare 静态站部署与回滚
 
-## 当前已确认状态（2026-11-28）
+更新：2026-11-28。只记录已经确认的流程，GitHub CI 与 Cloudflare 真实页面分开验证。
 
-项目负责人确认官网已通过 Cloudflare 公开访问：
+## 已知环境
 
-https://linyuan-showcase.renleilei1992.workers.dev/
+- 公开仓库：Renleilei1992/LinYuan-Showcase，main 分支。
+- Astro 7 / Node 22+，静态构建命令 npm run build，产物 dist。
+- Cloudflare Workers & Pages 托管：项目负责人此前展示了 V0.2/V0.2.1 的部署截图。
+- 原先文档登记的访问地址为 https://linyuan-showcase.renleilei1992.workers.dev/ 。如果后台已改子域名，请以 Cloudflare 当前绑定为准。
+- GitHub main 更新后按现有工作流进入部署流程，但 Cloudflare 实际完成情况必须在控制台或访问页确认。
 
-Cloudflare 控制台中使用 Workers & Pages，生产地址为 workers.dev。这可能使用 Cloudflare 新版 Workers 静态站托管界面，而不是传统 pages.dev 域名。请以现有部署工作流为准，不要为了域名后缀不同重建项目。
+## 字体上传与验证
 
-V0.1 的代码来自 LinYuan-Showcase 的 main 分支。V0.2 的图片已上传到独立 PR 分支，经过 Git Blob SHA 核对和 CI 检查后进入合并部署流程；实际是否已由 Cloudflare 部署需另行确认。
+- 用户已将 public/fonts/ly-display-v1.woff2 上传 main（提交 1d376b9），上传后的 GitHub Actions success。
+- 在 Astro 静态构建中，SiteLayout.astro 自动检测并引用字体文件。
+- 新增 scripts/check-display-font.mjs，在 npm run build 后验证字体格式、静态复制和 HTML 引用。
+- 最新字体 Cloudflare 是否实际加载成功，本轮外部访问无法确认；需要检查 Chrome/Edge 的 Network 200、Computed font-family 和字体视觉效果。
 
 ## 发布流程
 
-1. GitHub PR 的网站构建与 Astro 类型检查成功。
-2. 素材来源、图像 alt、概念/实机状态、移动端布局都通过审查。
-3. 由项目负责人确认页面视觉及版权范围。
-4. 合并到 main；等待 Cloudflare 现有 Git 集成自动部署。
-5. 打开首页、世界观、建筑、妖兽、媒体、Wiki，确认图像和中文显示正常。
-6. 如果构建或实际访问异常，回滚到 Cloudflare 上一可用部署，或 revert 对应 Git 提交。
+1. 独立分支修改 + PR，检查公开内容边界与素材来源。
+2. npm run build（含字体校验）和 npm run check 成功。
+3. 合并 main，确认 main GitHub Actions success。
+4. 在 Cloudflare Deployments 确认最新提交对应部署成功。
+5. 实地检查首页、世界观、建筑、媒体、Wiki 等页面，尤其手机、图片和字体请求。
+6. 发现异常按需要回滚 Cloudflare 上一健康部署，或者 Git revert。
 
-## 构建参数
-
-- Framework：Astro 静态站。
-- Node：22 或满足 package.json engines 的版本。
-- Build command：npm run build。
-- Output：dist。
-- 不需要数据库、登录系统、服务端 API 或 Zero Trust Access。
-
-## 今后可能的增强
-
-- 上线独立域名后设置 astro.config.mjs 的 site 和 sitemap / canonical。
-- 首次正式整理依赖时提交 package-lock.json，CI 采用 npm ci。
-- CDN / R2 只在图像和视频规模显著增长时考虑。
-
-Cloudflare 官方文档：https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/
+参见 docs/ai/STATE.md、docs/ai/HANDOFF.md、docs/PUBLISHING_POLICY.md。

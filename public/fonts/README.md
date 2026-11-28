@@ -1,25 +1,20 @@
-# LinYuan 网站标题字体接入
+# LinYuan-Showcase 字体文件
 
-V0.3.1 将网站字体文件名改为中性项目标识。当前采用以下文件命名约定：
+当前已在 GitHub main 上传 ly-display-v1.woff2（8,935,480 字节、8.52 MiB）。
 
-- `ly-display-v1.ttf`（当前使用的 TTF 格式）
-- `ly-display-v1.woff2`（可选，优先级高）
-- `ly-display-v1.otf`（可选）
+- font-family：LYDisplay。
+- @font-face：ly-display-woff2.css。
+- 标题样式：src/styles/typography.css。
+- 入口检测：src/layouts/SiteLayout.astro。
+- 构建校验：scripts/check-display-font.mjs（npm run build 自动执行）。
 
-仅需提供一个格式；按 WOFF2 → OTF → TTF 的顺序自动匹配。
-CSS 中统一使用 `LYDisplay` 作为字体族名，且不依赖字体文件在操作系统中的原始名称。
+静态构建依次查找 ly-display-v1.woff2、ly-display-v1.otf、ly-display-v1.ttf；当前使用 WOFF2。如果都缺失，网站使用开放字体回退。
 
-## 操作步骤
+## 维护/验收
 
-1. 在你本机将获得的网站字体文件复制一份，重命名为 `ly-display-v1.ttf`。
-2. 将该文件放在 `public/fonts/`。如通过 GitHub 网页端上传，确认目录在 `main` 分支。
-3. 提交后，Cloudflare 会按已有 GitHub 部署配置重新构建。Astro 自动发现文件并启用全站标题字体。
-4. 检查官网首页、世界观、建筑、Wiki 的标题，以及浏览器 Network 中字体加载是否返回 200。
+1. 需要更新字体时，使用相应授权允许发布的字体文件及子集，PR 提交。
+2. 检查 npm run build 与 npm run check，确认字体签名、copy、HTML stylesheet/class 校验。
+3. Cloudflare 发布后，用浏览器 Network 验证字体文件请求返回 200；在 Computed Styles 确认 LYDisplay 真正生效。
+4. 检查标题缺字、字重、行高、移动端排版以及首次载入速度；必要时重新生成子集。
 
-源码：`src/layouts/SiteLayout.astro`（存在性检测），`src/styles/typography.css`（展示范围），`public/fonts/ly-display-*.css`（字体定义）。
-
-## 文件名的作用与限制
-
-中性文件名仅减少文件路径暴露具体字体产品名称的程度，**不会阻止下载或识别字体**。为了渲染文字，浏览器必然能从静态站获取字体文件；即使改名，浏览器的开发者工具也能找到请求，原始字体元数据也可能保留产品名称。
-
-如果要降低完整字体文件的再分发风险，可在许可允许时生成只包含官网必需字符的 WOFF2 子集，或把固定字标在本地渲染成图片/路径；这需要单独评估视觉和后续维护成本。切勿把改名当作访问控制。
+资源名称中性化不等于保密，静态字体会被访问者浏览器下载。不要上传不必要的 72.41 MiB 原始 TTF、私有 UE 项目文件或其他第三方原包。

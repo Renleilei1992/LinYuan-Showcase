@@ -1,42 +1,47 @@
-# LinYuan-Showcase 协作准则（公开网站）
+# LinYuan-Showcase · Agent 协作与跨会话记忆入口
 
-本仓库是《临渊封魔录》公开游戏官网，不是私有 UE5 项目的镜像。项目负责人和 ChatGPT 网页端维护网站；Codex 继续处理私有 LinYuan 工程。
+本文件是仓库级规范，供 ChatGPT / Codex / 其他 Agent 在新会话读取。项目是《临渊封魔录》公开游戏官网，不是私有 UE5 游戏工程 LinYuan 的镜像。
 
-## 公开内容边界
+## 新会话阅读顺序（先读，后修改）
 
-- 禁止直接复制私有 LinYuan 的完整设计文档、游戏源码、Git 历史、日志、个人文件路径、凭证、未审核概念图或第三方供应商资源。
-- 内容必须区分 concept（概念）、prototype（原型）和 confirmed（已确认）。原型数据不是平衡版数值，设计方向不等于承诺实现。
-- 新增图片和音视频前，登记来源与许可。Fab 资源的游戏使用许可不代表允许公开分发供应商源文件。
-- 首批网站插画是本站原创 SVG 视觉示意，明确不是 UE 实机截图。
-- 本站采用分层许可：软件源码按 LICENSE-CODE.md 中的 MIT 授权；原创游戏世界观、美术、媒体、设定及文字按 LICENSE 保留权利。第三方素材与字体仍依各自授权。
-- Public 仓库的分支、Pull Request 和 Git 历史也公开。敏感信息不得先提交后删除。
+1. docs/ai/README.md：文档地图、事实优先级和维护约定。
+2. docs/ai/STATE.md：当前已验证的网站版本、字体、部署和已知缺口。
+3. docs/ai/HANDOFF.md：最新一轮交接、下一步任务与验收步骤。
+4. docs/ai/DECISIONS.md：长期技术与内容决策。
+5. 任务对应的源码和 docs/CONTENT_MODEL.md、docs/DEPLOYMENT.md、docs/ASSET_PROVENANCE.md、docs/FONT_LICENSES.md、docs/PUBLISHING_POLICY.md。
 
-## 技术
+仓库中文档不代替实时检查。要改代码先检查 main HEAD、文件内容、PR 和 GitHub Actions；若状态文档与代码冲突，代码与实际检查结果优先，随后修正文档。不要仅凭聊天摘要假定代码已提交或网站已部署。
 
-- 使用 Astro 7、TypeScript、静态构建，不引入用户登录、数据库或游戏后端。
-- 文档使用 Content Collections。Wiki 与日志的内容 schema 在 src/content.config.ts；published: false 的文章不创建公开路由。
-- 网站以首页展示为主、百科检索为辅。现阶段不提前引入复杂客户端框架；需要搜索时评估 Pagefind / Starlight。
-- 新增页面保持响应式、可访问的 alt 文本和 reduced-motion 支持。
-- 网站代码不应依赖私有工程目录或从用户本机读取绝对路径。
+## 项目边界
 
-## 更新流程
+- 公开仓库只包含官网 Astro 代码与筛选过的素材、Wiki 和开发日志；私有 LinYuan 游戏工程由单独的工作流维护。
+- 禁止从私有工程直接复制 UE 源码、完整未公开设计文档、日志、凭证、个人绝对路径、Fab/第三方素材原包或内部 Git 历史。
+- 所有游戏内容区分 concept（概念）、prototype（原型）、confirmed（已确认）。未定稿的角色技能、塔系属性或平衡数值不能包装成实机事实。
+- 游戏概念图、AI 延展图和 UE 实机必须明确标注。素材来源参见 docs/ASSET_PROVENANCE.md。
+- 本站分层授权：网站源码 MIT（LICENSE-CODE.md）；游戏故事、原创文字、标识、原画等保留权利（LICENSE）；第三方资源各依其授权。
 
-1. 读取当前网站和主题相关的私有主仓库事实，仅抽取准许公开的信息。
-2. 核对实现状态、素材授权、剧透与数值版本。
-3. 最小化更新对应页面和内容集合，而非复制主仓库文档。
-4. 如可运行，执行 npm install、npm run build、npm run check；不能运行时明确写未验证。
-5. 开发优先分支 + PR，负责人审核后合并；不在未授权时修改生产部署或许可证。
+## 技术约束
 
-## 用户保留事项
+- Astro 7 / TypeScript / Node 22+；输出为静态 dist。不引入不必要的数据库、账号、React 客户端或复杂服务端。
+- src/content.config.ts 是 Wiki / Devlog 数据结构入口；published: false 不生成对外文章。
+- src/styles/global.css 为底层样式，src/styles/cinematic.css 为展示主题，src/styles/typography.css 管理标题字体。
+- 标题 WebFont 为 public/fonts/ly-display-v1.woff2（后备支持同名 .otf/.ttf），构建时由 SiteLayout.astro 判断；普通正文和导航保持易读字体。不要恢复已淘汰的 ?font=black-myth 本机预览。
+- npm run build 会生成静态站并校验字体文件、输出及引用；npm run check 做 Astro/TS 检查。不得只凭一条构建成功就宣称 Cloudflare 线上字体已经正常显示。
+- 新页面保持响应式、图片 alt、prefers-reduced-motion 与可读性；不因装饰牺牲网页性能。
 
-最终视觉审美、正式故事和数值、素材公开批准、域名、Cloudflare 绑定及后续重大许可证变更由项目负责人决定；本次分层授权调整已获负责人明确允许。
+## 开发与提交
 
-参见 docs/PUBLISHING_POLICY.md 和 docs/ASSET_PROVENANCE.md。
+1. 确认 main HEAD / 相关文件 / CI；只改与任务有关的内容。
+2. 优先独立分支 + PR，通过构建和内容检查后合并；不得无授权更改用户确认的美术定位、正式故事、域名、商业设置等。
+3. 若修改长期架构或规则，更新 docs/ai/DECISIONS.md；若修改当前实现，更新 docs/ai/STATE.md 和 CHANGELOG.md；每轮会话结束，更新 docs/ai/HANDOFF.md。
+4. 只记录高密度、可复用、经核对的事实、变更和未解决问题，避免复制整段聊天或无限扩充历史。
+5. 变更源码/字体/图片后，检查 build、check、PR 状态和线上可访问性；未能检查的一项标为“待验证”，不猜测。
+6. GitHub Actions 成功不等于 Cloudflare Git 集成部署成功，二者分别说明。
 
+## 项目美术方向
 
-## 官网字体系统
+东方修仙、石柱群山海岛、白石或玉石、深青瓦、古木与克制金饰，青白色阵法灵光；仙门高阶、庄严、简练、结构清晰。避免西幻式法阵、过多符文、布幔飘带、花瓣/莲花饰与喧宾夺主的装饰。静态建筑需考虑 Blender 参数化与 UE5 场景落地，但本站不替代游戏建模任务。
 
-- 标题字体统一维护于 src/styles/typography.css，避免单页临时覆盖不同字体。
-- Astro 构建会检测 public/fonts 下指定名称的 WOFF2 / OTF / TTF 文件，有文件才启用相关 WebFont 样式；缺失时正常回退，不应强制在浏览器访问不存在的资源。
-- 不将第三方字体二进制文件视为可自由再分发的开源文件；网站字体文件发布范围需要项目负责人确认。
-- 不要恢复已淘汰的本机字体查询参数预览模式。
+## Agent 合作风格
+
+优先实际执行、验证与简短交付；必要的风险边界提醒一次并提供可落地替代方案，不要让反复说教阻塞低风险网站任务。用户在独立会话中继续工作时，应先读取 docs/ai/HANDOFF.md，不要求用户重复已记录的信息。

@@ -1,5 +1,13 @@
 # 网站更新记录
 
+## V0.3.2 · 字体构建校验与跨会话记忆（2026-11-28）
+
+- 字体由项目负责人上传至 main：public/fonts/ly-display-v1.woff2，8.52 MiB，提交 1d376b9，GitHub Actions 成功。
+- 增加构建期字体校验，核验 WOFF2 文件头、dist 复制与 HTML CSS/class 引用。
+- 扩展 AGENTS.md 并建立 docs/ai/ 下的文档总索引、状态、决策和交接信息。
+- 清理字体、部署与 README 的过期状态，增设 PR 项目记忆检查清单。
+- Cloudflare 最新字体实际显示仍待浏览器确认，不将 CI 通过当作线上验证。
+
 ## V0.3.1 · 字体资源中性命名（2026-11-28）
 
 - 把待上传的标题字体资源统一命名为 `ly-display-v1.ttf`（同时支持 WOFF2/OTF）。
