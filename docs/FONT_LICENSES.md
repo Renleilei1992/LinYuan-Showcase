@@ -1,46 +1,28 @@
-# 网站字体方案
+# 官网字体状态与使用范围（2026-11-28）
 
-LinYuan-Showcase 使用三级排版：
+## 已上传至 GitHub
 
-- 品牌大字、重要区块标题、卡片标题：游戏展示字体。
-- 一般说明性小标题：Noto Serif SC / 思源宋体同系。
-- 正文、导航、按钮、Wiki 长文：系统无衬线字体。
+- 当前字体文件：public/fonts/ly-display-v1.woff2。
+- 文件大小：8,935,480 字节，约 8.52 MiB；上传提交 1d376b9。
+- 字体 CSS family：LYDisplay；声明文件 public/fonts/ly-display-woff2.css。
+- src/layouts/SiteLayout.astro 在静态构建时检测文件；src/styles/typography.css 统一应用到重要标题。
+- 项目负责人报告已取得相应的字体授权；具体授权文件未保存在公开仓库，不应由代码 MIT 许可推断字体的再分发范围。
 
-## 字体文件接入（V0.3）
+## 样式分层
 
-网站代码已实现按文件存在情况自动启用 WebFont，不再依赖带查询参数的本机字体预览。
+- 游戏主标题、栏目标题、图鉴/文章标题采用 LYDisplay。
+- 导航、按钮和长篇 Wiki 正文保持可读的系统无衬线 / Noto Serif SC 字体。
+- 开源回退字体 Ma Shan Zheng 和 Noto Serif SC 通过 Google Fonts 引入；本机和网络加载失败时有系统回退。
+- V0.2.2 的本机字体查询参数预览已停用，现采用 V0.3 生产构建接入。
 
-在 public/fonts 目录提供**其中一种**文件：
+## 字符覆盖与性能
 
-- ly-display-v1.woff2（优先）
-- ly-display-v1.otf
-- ly-display-v1.ttf
+用户在 Git Bash 中执行 FontTools 子集处理：原始 TTF 72.41 MiB，GB2312 常用档基础与仙侠专用字，请求保留 3,929 字，其中 3,927 字由源字体支持。日志显示 Project files scanned: 0，因此并未扫描当前网站源码补字；部分生僻字可能走后备字体。
 
-Cloudflare / Astro 每次静态构建检查文件是否存在。有文件就启用，缺文件就保持当前开放字体设计；不产生无效的 WebFont 加载请求。
+构建时脚本 scripts/check-display-font.mjs 校验格式和引用，不做全部字形的完整性审计。8.52 MiB 对首屏来说仍较大，后续可以优先优化子集范围、网络传输与缓存。
 
-采用此方式之后，开发者不需要修改 CSS 或 Astro 页面。字体接入实现集中在：
+## 后续替换
 
-- src/layouts/SiteLayout.astro
-- src/styles/typography.css
-- public/fonts/ly-display-*.css
+文件名约定 ly-display-v1.woff2，可选 .otf/.ttf 后备；替换时先确认授权与字体字符范围，然后 PR、构建、浏览器确认字形。重命名仅改变 URL，不是防下载机制。
 
-可用的具体字体文件及其网站发布权限由项目负责人提供和确认。本仓库不附带汉仪黑神话 U 的商业字体二进制文件。
-
-## 开放字体回退
-
-当前后备字体 Ma Shan Zheng 和 Noto Serif SC 通过 Google Fonts 加载，并具有系统字体回退。相关参考：
-
-- Ma Shan Zheng：https://github.com/google/fonts/tree/main/ofl/mashanzheng
-- Noto Serif SC：https://fonts.google.com/noto/specimen/Noto+Serif+SC
-
-## 字体使用范围
-
-WebFont 自动应用于官网主标题、首页玩法区块和图鉴卡片标题、世界观栏目标题、Wiki/开发日志文章主标题等；不用于数字、UI 控件、导航、正文。
-
-注意字体文件的可下载和网站嵌入权限可能不同。未经确认的网站许可，不在公开仓库里添加第三方字体二进制文件。
-
-## V0.3.1 中性资源命名
-
-当前项目负责人提供的是 TTF 字体。上传前可将本机字体文件的副本重命名为 `ly-display-v1.ttf`，并上传至 `public/fonts/`。WebFont 的 CSS family 名称为 `LYDisplay`。
-
-资源名去品牌化仅改变文件路径，不会对公开站点的字体数据提供防复制能力；浏览器需要下载 WebFont 才能渲染。具体使用权限以项目负责人取得的许可为准。完整说明见 `public/fonts/README.md`。
+详细目录说明见 public/fonts/README.md。

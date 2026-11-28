@@ -7,7 +7,7 @@
 ## 网站入口与状态
 
 - 官网：https://linyuan-showcase.renleilei1992.workers.dev/
-- V0.1 已部署且由项目负责人确认可公开访问；V0.2 可在 GitHub 合并后由 Cloudflare 按现有集成更新。
+- V0.2 / V0.2.1 页面已由负责人截图确认部署；V0.3 字体机制已接入，2026-11-28 字体文件上传 main 且 GitHub CI 成功。Cloudflare 最新字体显示尚待浏览器验收。
 - V0.2 为“电影感仙侠游戏官网”升级，首页大画幅、三张剧情式玩法卡、概念图画廊以及塔系视觉方案。8 张 WebP 素材已上传并经过 Git Blob 完整性核对，项目负责人确认官网展示授权。
 - 当前所有塔型、阵法/玄渊延展插画均标明“概念”，不可等同于 UE 实机或正式产品设定。
 
@@ -46,6 +46,15 @@
 
 ## 字体接入（V0.3）
 
-网站已经支持正式 WebFont 构建接入。向 `public/fonts/` 放入命名为 `ly-display-v1.woff2`、`ly-display-v1.otf` 或 `ly-display-v1.ttf` 的相应字体文件后，下次构建会自动为主标题、栏目标题和图鉴卡片标题启用；未添加文件时保持当前开放字体。
+已上传 public/fonts/ly-display-v1.woff2（8.52 MiB，提交 1d376b9）；Astro 静态构建自动将 LYDisplay 应用于主要标题。npm run build 还会执行字体文件签名、产物复制及 HTML 引用检查；浏览器字形效果须独立验收。
 
 不再使用之前的 `?font=black-myth` 本机预览模式。详细操作见 [WebFont 接入说明](public/fonts/README.md) 与 [字体方案](docs/FONT_LICENSES.md)。
+
+
+## AI Agent 与跨会话项目记忆
+
+- 根目录 AGENTS.md 是 ChatGPT / Codex 等 Agent 协作入口。
+- docs/ai/README.md 是文档总索引。
+- docs/ai/STATE.md 记录目前已验证的状态，docs/ai/DECISIONS.md 记录长期决策。
+- docs/ai/HANDOFF.md 是下一会话交接信息，新会话优先阅读。
+- CI 与 Cloudflare 实际部署应分别核验；详情见 docs/DEPLOYMENT.md。
