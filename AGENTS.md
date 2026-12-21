@@ -26,7 +26,8 @@
 - src/content.config.ts 是 Wiki / Devlog 数据结构入口；published: false 不生成对外文章。
 - src/styles/global.css 为底层样式，src/styles/cinematic.css 为展示主题，src/styles/typography.css 管理标题字体。
 - 标题 WebFont 固定为 public/fonts/ly-display-v1.woff2；SiteLayout.astro 直接输出对应 CSS link 与 preload，不使用 existsSync/process.cwd 动态检测，避免 Cloudflare Workers 路径差异。更换字体格式需同时更新 SiteLayout 与 @font-face/测试。普通正文和导航保持易读字体。不要恢复已淘汰的 ?font=black-myth 本机预览。
-- npm run build 只执行 Astro 静态构建，保持与 Cloudflare Bun 构建兼容；npm run check:font 单独核验字体文件、dist 复制及引用；npm run check 做 Astro/TS 检查。GitHub Actions 依次运行三项，不要把 Node 校验脚本再串入生产 build 命令。不得只凭 GitHub CI 成功宣称 Cloudflare 已部署。
+- npm run build 只执行 Astro 静态构建，保持与 Cloudflare Bun 构建兼容；npm run check:font 单独核验字体文件、dist 复制及引用；npm run check 做 Astro/TS 检查。GitHub Actions 依次运行 build、check:font、check 和 check:deploy，不要把校验脚本再串入生产 build 命令。不得只凭 GitHub CI 成功宣称 Cloudflare 已部署。
+- Cloudflare 使用根目录 `wrangler.jsonc` 显式部署 `./dist` 静态资源，不添加 `main` 或 SSR adapter。`npm run check:deploy` 仅执行 Wrangler dry-run；实际发布仍由 Cloudflare Workers Builds 的 deploy command 执行，禁止在普通 CI 中上传生产资源或引入部署凭证。Worker 名称须与现有绑定项目一致。
 - 新页面保持响应式、图片 alt、prefers-reduced-motion 与可读性；不因装饰牺牲网页性能。
 
 ## 开发与提交
