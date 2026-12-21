@@ -19,6 +19,8 @@
 | D-013 | 2026-11-28 | 固定在 SiteLayout 输出 WebFont stylesheet/preload，禁用基于 process.cwd 的运行环境文件检测 | GitHub/Cloudflare 的文件系统行为可能不同；字体资源已是已提交的确定性文件，路径由 CI 验证，防止生产 HTML 漏掉字体 link |
 | D-014 | 2026-11-28 | 字体分三级：LYDisplay 大标题、LXGW WenKai GB 文学化标题、Noto Sans SC UI/正文，少量 Noto Serif SC 点缀 | 兼顾仙侠书法视觉与阅读性；开放字体通过字体服务按需加载且有系统字体回退 |
 
+| D-015 | 2026-12-21 | Workers 静态资源发布使用仓库显式 Wrangler 配置，CI 增加无上传 dry-run | 明确 Astro dist 为部署输入，避免隐式框架自动识别；保留纯静态架构，CI 与生产部署分别验证 |
+
 ## 变更决策的规则
 
 - 如果后续改变架构或设计方向，追加一行并写明被替代的 ID，不要无声覆盖旧决策。

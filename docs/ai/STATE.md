@@ -83,3 +83,11 @@
 - 新旧共 21 篇；沿用 Devlog Markdown、既有降序列表和文章路由。未调整页面、字体或媒体资源及部署配置。
 - 游戏仍在 M0 内部灰盒原型阶段，不把局部实机阶段验收视为完整遭遇、外部试玩或正式发行通过。不发布原始内部日志、代码或未定稿平衡参数。
 - 更新分支提交后的 CI 与 Cloudflare 线上发布结果分别核实，以 GitHub Actions 和当前线上页面为准。
+
+
+## 2026-12-21 · Cloudflare 部署失败与修正
+
+- 负责人截图确认 12 月开发日志版本的 Cloudflare Astro build 已成功生成 34 页，但 Wrangler 在 Deploying 阶段因缺少 Worker 入口或静态资源目录失败；GitHub main 36d0d47 和 CI 均成功，失败与日志 Markdown 无关。
+- 仓库加入 `wrangler.jsonc`，显式指定 `./dist` 静态资源，保留纯静态 Astro 和既有 404 页面，不依赖自动探测/SSR。Worker 名称采用现有文档的 `linyuan-showcase`，实际项目名仍以后台为准。
+- 固定 Wrangler 开发依赖并新增独立 `npm run check:deploy` dry-run，纳入 GitHub CI。生产 build 仍只执行 Astro。
+- 线上发布是否恢复以 Cloudflare 最新部署结果和 /devlog/ 页面为准；GitHub 检查不代表生产上传成功。
