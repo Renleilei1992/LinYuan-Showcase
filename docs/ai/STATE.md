@@ -10,7 +10,7 @@
 - 技术：Astro 7 + TypeScript + MDX/Content Collections；Node >= 22.12；静态产物 dist。
 - 已有入口：首页、/world/、/characters/、/bestiary/、/buildings/、/wiki/、/media/、/devlog/，以及 Wiki/日志明细页。
 - 主要公开展示：临渊岛双场景概念图、四张高塔外观概念图、AI 阵法/玄渊延展画面（合计 8 张 WebP），都按性质标记，非 UE 实机。
-- Cloudflare：项目负责人已通过网站截图确认较早的 V0.2 / V0.2.1 页面部署成功，采用 Workers 静态站部署；main 的 GitHub 推送会进入既有 Cloudflare 构建流程。现有文档记录的访问地址为 https://linyuan-showcase.renleilei1992.workers.dev/ ，实际域名以后以 Cloudflare 控制台为准。
+- Cloudflare：项目负责人已通过网站截图确认较早的 V0.2 / V0.2.1 页面部署成功，采用 Workers 静态站部署；main 的 GitHub 推送会进入既有 Cloudflare 构建流程。2026-12-23 核实官网地址为 https://linyuan-showcase.ly-studio.workers.dev/ ，实际域名以后以 Cloudflare 控制台为准。
 
 ## 当前字体情况（2026-11-28 已核对）
 
