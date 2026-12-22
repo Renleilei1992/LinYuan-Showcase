@@ -1,13 +1,13 @@
 # Cloudflare 静态站部署与回滚
 
-更新：2026-12-21。只记录已经确认的流程，GitHub CI 与 Cloudflare 真实页面分开验证。
+更新：2026-12-23。只记录已经确认的流程，GitHub CI 与 Cloudflare 真实页面分开验证。
 
 ## 已知环境
 
 - 公开仓库：Renleilei1992/LinYuan-Showcase，main 分支。
 - Astro 7 / Node 22+，静态构建命令 npm run build，产物 dist。
 - Cloudflare Workers & Pages 托管：项目负责人此前展示了 V0.2/V0.2.1 的部署截图。
-- 原先文档登记的访问地址为 https://linyuan-showcase.renleilei1992.workers.dev/ 。如果后台已改子域名，请以 Cloudflare 当前绑定为准。
+- 2026-12-23 核实官网地址为 https://linyuan-showcase.ly-studio.workers.dev/ 。如果后台已改子域名，请以 Cloudflare 当前绑定为准。
 - GitHub main 更新后按现有工作流进入部署流程，但 Cloudflare 实际完成情况必须在控制台或访问页确认。
 
 ## 当前部署配置（静态站）

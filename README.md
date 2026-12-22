@@ -6,7 +6,7 @@
 
 ## 网站入口与状态
 
-- 官网：https://linyuan-showcase.renleilei1992.workers.dev/
+- 官网：https://linyuan-showcase.ly-studio.workers.dev/
 - V0.2 / V0.2.1 页面已由负责人截图确认部署；V0.3 字体机制已接入，2026-11-28 字体文件上传 main 且 GitHub CI 成功。Cloudflare 最新字体显示尚待浏览器验收。
 - V0.2 为“电影感仙侠游戏官网”升级，首页大画幅、三张剧情式玩法卡、概念图画廊以及塔系视觉方案。8 张 WebP 素材已上传并经过 Git Blob 完整性核对，项目负责人确认官网展示授权。
 - 当前所有塔型、阵法/玄渊延展插画均标明“概念”，不可等同于 UE 实机或正式产品设定。
