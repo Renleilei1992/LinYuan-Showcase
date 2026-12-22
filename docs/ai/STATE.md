@@ -1,6 +1,6 @@
 # LinYuan-Showcase · 当前状态快照
 
-核对日期：2026-11-28（Asia/Singapore / UTC+08）。
+核对日期：2026-12-23（Asia/Singapore / UTC+08）。
 状态来源：GitHub 公开仓库 main、仓库文件树、GitHub Actions；部署外观来自负责人此前提供的网站截图。此处是当前状态，不是不可变历史，发生变更应更新。
 
 ## 项目与发布
@@ -91,3 +91,9 @@
 - 仓库加入 `wrangler.jsonc`，显式指定 `./dist` 静态资源，保留纯静态 Astro 和既有 404 页面，不依赖自动探测/SSR。Worker 名称采用现有文档的 `linyuan-showcase`，实际项目名仍以后台为准。
 - 固定 Wrangler 开发依赖并新增独立 `npm run check:deploy` dry-run，纳入 GitHub CI。生产 build 仍只执行 Astro。
 - 线上发布是否恢复以 Cloudflare 最新部署结果和 /devlog/ 页面为准；GitHub 检查不代表生产上传成功。
+
+## 2026-12-23 · 沉星岛试飞与首页近况
+
+- 首页首屏从已发布的 devlog 中按日期倒序取首篇，构建时生成链接，无公开日志时隐藏。沿用现有素材和字体。
+- 新增 /devlog/2026-12-22-light-flight/ 和 /wiki/light-flight/，前一篇风声日志链接到试飞记录。合计 22 篇日志、5 篇百科。操作限于内部原型，完整守岛回援仍待验证。
+- 本地构建 36 页，字体、Astro 检查和 Wrangler dry-run 通过。已检查静态站内链接及桌面、手机宽度下的首页与文章导航。线上以 Cloudflare 实际响应为准。

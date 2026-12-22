@@ -1,6 +1,10 @@
 ---
+import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import CinematicImage from '../components/CinematicImage.astro';
+
+const [latest] = (await getCollection('devlog', ({ data }) => data.published))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <SiteLayout title="首页">
   <section class="cinema-hero" aria-labelledby="hero-title">
@@ -16,6 +20,12 @@ import CinematicImage from '../components/CinematicImage.astro';
         <a href="/world/" class="btn btn-primary">探索临渊世界　↗</a>
         <a href="/wiki/" class="btn btn-secondary">翻阅游戏百科　→</a>
       </div>
+      {latest && (
+        <a class="latest-log" href={'/devlog/' + latest.id + '/'}>
+          <span>开发近况 <time datetime={latest.data.date.toISOString().slice(0, 10)}>{latest.data.date.toLocaleDateString('zh-CN', { timeZone: 'UTC' })}</time></span>
+          <strong>{latest.data.title} <span aria-hidden="true">→</span></strong>
+        </a>
+      )}
       <p class="cinema-hero-meta">UE5 · 开发中　 / 　场景概念图 · 非游戏实机</p>
     </div>
     <div class="cinema-scroll" aria-hidden="true">SCROLL TO EXPLORE</div>
@@ -128,3 +138,28 @@ import CinematicImage from '../components/CinematicImage.astro';
     </div>
   </section>
 </SiteLayout>
+
+<style>
+  .latest-log {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 20px;
+    width: fit-content;
+    max-width: min(100%, 580px);
+    margin-top: 32px;
+    padding-block: 10px;
+    border-top: 1px solid var(--cinema-line);
+    color: var(--cinema-gold);
+    font-size: 13px;
+    letter-spacing: .08em;
+  }
+  .latest-log time { margin-left: 8px; font-size: 12px; letter-spacing: .04em; }
+  .latest-log strong { color: var(--cinema-white); font: 400 18px/1.6 var(--literary); }
+  .latest-log strong span { color: var(--cinema-gold); }
+  .latest-log:is(:hover, :focus-visible) strong { color: var(--gold-soft); }
+  .latest-log + .cinema-hero-meta { margin-top: 12px; }
+  @media (max-width: 540px) {
+    .latest-log { display: grid; margin-top: 22px; }
+  }
+</style>
