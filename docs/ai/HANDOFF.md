@@ -1,15 +1,10 @@
 # LinYuan-Showcase · 新会话交接
 
-更新于 2026-12-23（UTC+08）。本轮基线 main 为 061e5eb，GitHub Actions 已通过，修改前无打开的 PR。
+更新于 2026-12-25（UTC+08）。分支 `feat/chenxing-3d` 基于 main 4c193e0，基线 Actions #32 通过，开始时无打开的 PR。
 
-## 万尺一线
+## 沉星岛关卡设计预览
 
-- 本轮分支 `content/light-flight-20261222`。新增 12 月 22 日沉星岛化光试飞日志与「万尺一线」百科，串联风声日志。首页「开发近况」由已发布日志生成，后续发文无需手改首页。
-- 保持原型标记。追拍与遇阻收势已有试飞记录，完整回援、空战和外部试玩仍未确认。未改媒体、域名或部署配置。
-- 本地通过 build、check:font、check 与 check:deploy，生成 36 页。检查全站静态链接，在 1440、390、320 像素宽度验证首页入口、日志与百科往返、列表数量和页面宽度。
-- 已核对 https://linyuan-showcase.ly-studio.workers.dev/devlog/ 返回 200，更新前首篇为 12 月 21 日的风声日志。已校正文档中的旧地址。
-
-## 接续检查
-
-1. 以 GitHub 实时 PR 与 main Actions 为准。线上另看 Cloudflare 部署及首页、/devlog/ 和 /wiki/light-flight/。上次部署故障处理见 STATE.md 和 DEPLOYMENT.md，dry-run 不上传资源。
-2. 后续实机媒体须经确认可公开后再接入，继续区分原型、概念图和正式内容。
+- 首页、/world/、/media/ 共用 ChenxingPreview，点击山腰图在新标签页打开 /media/chenxing/。保留首页开发近况。静态勘景页置于 public/media/chenxing/，Astro 原样复制，未改变构建或部署配置。
+- 公开展示第 06 版模型与静帧，非 UE 实机。后续换版请保留页面顶部标识、全屏与影像馆入口、触屏滚动、失败回退和 Three.js 许可，来源见 ASSET_PROVENANCE.md。勿用未经适配的原始 HTML 直接覆盖。
+- 本地 build、check:font、check、check:deploy 通过。Chromium 核对三处入口及桌面与手机宽度，实测全屏进退、视角切换、步行支路、净景恢复、返回影像馆及禁用 WebGL 后打开静帧。未在手机真机上测试。
+- 合并与部署以 GitHub 最新 PR、main Actions 以及 https://linyuan-showcase.ly-studio.workers.dev/media/chenxing/ 实际响应为准。核对页面有“关卡设计预览”字样及全屏入口，手机浏览器若未提供全屏接口则保留独立窗口布局。

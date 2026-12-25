@@ -1,4 +1,5 @@
 ---
+import ChenxingPreview from '../components/ChenxingPreview.astro';
 import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import CinematicImage from '../components/CinematicImage.astro';
@@ -38,6 +39,10 @@ const [latest] = (await getCollection('devlog', ({ data }) => data.published))
       <span>灵塔协同 · 守御防线</span>
       <span>山海临渊 · 探索仙门</span>
     </div>
+  </div>
+
+  <div class="cinema-section container">
+    <ChenxingPreview />
   </div>
 
   <section class="cinema-section container" aria-labelledby="feature-title">
