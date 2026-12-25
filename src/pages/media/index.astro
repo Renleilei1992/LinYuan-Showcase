@@ -1,4 +1,5 @@
 ---
+import ChenxingPreview from '../../components/ChenxingPreview.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import CinematicImage from '../../components/CinematicImage.astro';
@@ -13,10 +14,11 @@ const gallery = [
   {file:'tower-ice.webp',fallback:'/illustrations/tower.svg',title:'冰凌 · 高塔设计',type:'项目概念图',alt:'冰蓝灵光高塔建筑概念图',portrait:true},
 ];
 ---
-<SiteLayout title="影像资料" description="临渊封魔录的项目概念图、网站视觉延展和后续实机画面展示。">
-  <PageHeading eyebrow="GALLERY & MEDIA" title="山海留影" description="从群峰远眺到仙门灵塔：概念图描绘世界方向，实机表现将在完成制作与审查后单独收录。" />
+<SiteLayout title="影像资料" description="沉星岛三维勘景与关卡设计预览，临渊岛、仙门灵塔和阵法概念画。">
+  <PageHeading eyebrow="GALLERY & MEDIA" title="山海留影" description="在沉星岛的三维模型中沿山寻路，或翻阅临渊岛与灵塔的概念画。" />
   <div class="content-area container">
-    <div class="notice">本页均为概念视觉素材，不是 Unreal Engine 5 实机截图。AI 延展图不代表游戏场景、角色或敌人已经制作完成；第三方原始资源不在本站分发。</div>
+    <ChenxingPreview />
+    <div class="notice">以下为项目概念图与 AI 概念延展，均非 UE 实机截图。</div>
     <div class="cinema-gallery">
       {gallery.map((item) => <figure class:list={['cinema-gallery-item', {large: item.wide, portrait:item.portrait}]}>
         <CinematicImage src={'/media/v02/' + item.file} fallback={item.fallback}
