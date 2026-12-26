@@ -1,4 +1,5 @@
 ---
+import HeroGallery from '../components/HeroGallery.astro';
 import ChenxingPreview from '../components/ChenxingPreview.astro';
 import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -9,9 +10,6 @@ const [latest] = (await getCollection('devlog', ({ data }) => data.published))
 ---
 <SiteLayout title="首页">
   <section class="cinema-hero" aria-labelledby="hero-title">
-    <CinematicImage src="/media/v02/hero-island.webp" fallback="/illustrations/island.svg"
-      alt="临渊岛概念画：万仞石柱峰自海上拔起，仙门建筑沿山而建" class="cinema-hero-image"
-      width={2048} height={1152} loading="eager" fetchpriority="high" />
     <div class="container cinema-hero-content">
       <p class="cinema-hero-kicker">ORIENTAL FANTASY · DEFENSE RPG</p>
       <h1 id="hero-title">临渊封魔录</h1>
@@ -29,7 +27,7 @@ const [latest] = (await getCollection('devlog', ({ data }) => data.published))
       )}
       <p class="cinema-hero-meta">UE5 · 开发中　 / 　场景概念图 · 非游戏实机</p>
     </div>
-    <div class="cinema-scroll" aria-hidden="true">SCROLL TO EXPLORE</div>
+    <HeroGallery />
   </section>
 
   <div class="cinema-band" aria-label="游戏核心特色">
