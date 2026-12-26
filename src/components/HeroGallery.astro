@@ -1,0 +1,153 @@
+---
+import { chenxing, chenxingPath } from '../data/chenxing';
+
+const slides = [
+  { src: '/media/v02/hero-island.webp', title: '临渊岛 · 主岛全景', alt: '临渊岛石柱群峰与滨海仙门建筑的全景概念画' },
+  ...chenxing.map(({ file, title, alt }) => ({ src: chenxingPath + file, title: '沉星岛 · ' + title, alt })),
+];
+---
+<div class="landscape" data-slides={JSON.stringify(slides)}>
+  <img class="cinema-hero-image" src={slides[0].src} alt={slides[0].alt}
+    width="2048" height="1152" fetchpriority="high" decoding="async" />
+  <div class="controls" role="group" aria-label="场景概念图轮播" hidden>
+    <a href={slides[0].src} target="_blank" rel="noopener" title="在新窗口查看大图">
+      <span aria-live="off">{slides[0].title}</span> ↗
+    </a>
+    <div class="navigation">
+      <button type="button" data-prev aria-label="上一张">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+      </button>
+      <span class="count"><b>01</b> / {String(slides.length).padStart(2, '0')}</span>
+      <button type="button" data-next aria-label="下一张">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+      <button type="button" data-toggle aria-label="暂停轮播">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="pause" d="M8 5v14M16 5v14" stroke-width="3"/>
+          <path class="play" d="M7 5v14l12-7Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .controls:not([hidden]), .navigation { display: flex; align-items: center; }
+  .controls {
+    position: absolute; bottom: 42px; right: max(4vw, (100% - 1180px) / 2);
+    gap: 18px; color: var(--cinema-white); text-shadow: 0 1px 5px #031114;
+  }
+  .controls a { font: 18px/1.5 var(--literary); letter-spacing: .08em; padding-block: 10px; }
+  .navigation { border-left: 1px solid #dfc18b75; }
+  .count { font: 12px var(--sans); font-variant-numeric: tabular-nums; color: #c5cece; }
+  .count b { color: var(--cinema-gold); font-size: 16px; font-weight: 500; }
+  button {
+    background: none; border: 0; width: 44px; height: 44px; padding: 12px; color: inherit;
+    cursor: pointer; filter: drop-shadow(0 1px 3px #021014);
+  }
+  button:hover, .controls a:hover { color: var(--cinema-gold); }
+  :is(button, a):focus-visible { outline: 2px solid var(--cinema-gold); }
+  svg { fill: none; stroke: currentColor; stroke-width: 1.6; width: 100%; }
+  .play, .paused .pause { display: none; }
+  .paused .play { display: block; }
+  @media (max-height: 880px) { .controls { bottom: 22px; } }
+  @media (max-width: 740px) {
+    .controls { inset: auto 17px 20px; justify-content: space-between; gap: 2px; }
+    .controls a { font-size: clamp(13px, 3.7vw, 17px); letter-spacing: 0; }
+    .navigation { border: 0; }
+  }
+  @media (max-width: 370px) {
+    .count { display: none; }
+  }
+</style>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('.landscape')!;
+  const hero = gallery.closest('section')!;
+  const slides: { src: string; title: string; alt: string }[] = JSON.parse(gallery.dataset.slides!);
+  const controls = gallery.querySelector<HTMLElement>('.controls')!;
+  const toggle = controls.querySelector('button[data-toggle]')!;
+  const link = controls.querySelector('a')!;
+  const caption = link.querySelector('span')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = gallery.querySelector('img')!;
+  let index = 0;
+  let request = 0;
+  let timer: number;
+  let visible = false;
+  let playing = !motion.matches;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (playing && visible && !document.hidden) {
+      timer = window.setTimeout(() => advance(1), 7000);
+    }
+  }
+
+  function setPlaying(enabled: boolean) {
+    playing = enabled;
+    toggle.classList.toggle('paused', !enabled);
+    toggle.setAttribute('aria-label', enabled ? '暂停轮播' : '播放轮播');
+    caption.setAttribute('aria-live', enabled ? 'off' : 'polite');
+    schedule();
+  }
+
+  async function advance(step: number, manual = false) {
+    if (manual) setPlaying(false);
+    const id = ++request;
+    // Keep the current frame visible until a replacement has decoded.
+    for (let offset = 1; offset < slides.length; offset++) {
+      const next = (index + step * offset + slides.length) % slides.length;
+      const slide = slides[next];
+      const image = new Image();
+      image.className = 'cinema-hero-image';
+      image.style.animation = 'none';
+      image.alt = slide.alt;
+      image.src = slide.src;
+      try { await image.decode(); } catch { if (id !== request || (!manual && !playing)) return; continue; }
+      if (id !== request || (!manual && (!playing || !visible || document.hidden))) return;
+      const previous = current;
+      previous.setAttribute('aria-hidden', 'true');
+      previous.after(image);
+      current = image;
+      index = next;
+      link.href = slide.src;
+      caption.textContent = slide.title;
+      controls.querySelector('b')!.textContent = String(index + 1).padStart(2, '0');
+      if (motion.matches) previous.remove();
+      else image.animate([{ opacity: 0 }, { opacity: 1 }], 1050).onfinish = () => previous.remove();
+      break;
+    }
+    schedule();
+  }
+
+  controls.querySelector('[data-prev]')!.addEventListener('click', () => advance(-1, true));
+  controls.querySelector('[data-next]')!.addEventListener('click', () => advance(1, true));
+  toggle.addEventListener('click', () => setPlaying(!playing));
+  controls.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      advance(e.key === 'ArrowLeft' ? -1 : 1, true);
+    }
+  });
+  let start: Touch | undefined;
+  hero.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : undefined;
+  }, { passive: true });
+  hero.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = undefined;
+    if (Math.abs(dx) > Math.max(55, Math.abs(dy) * 1.5)) advance(dx < 0 ? 1 : -1, true);
+  }, { passive: true });
+
+  motion.addEventListener('change', () => setPlaying(false));
+  document.addEventListener('visibilitychange', schedule);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(hero);
+  setPlaying(playing);
+  controls.hidden = false;
+</script>

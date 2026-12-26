@@ -44,8 +44,6 @@ body{background:#07191f}
 .cinema-hero .btn-primary{background:#d0ae75;color:#122025;border-color:#dfc18b}
 .cinema-hero .btn-secondary{border-color:#dbcfb584;background:#091e27a3}
 .cinema-hero-meta{margin-top:42px;color:#e0e7dfb0;font-size:11px;letter-spacing:.13em}
-.cinema-scroll{position:absolute;bottom:30px;right:clamp(28px,6vw,100px);color:#e9dcc5b8;font-size:10px;letter-spacing:.23em;writing-mode:vertical-rl}
-.cinema-scroll::after{content:"";display:block;width:1px;height:52px;margin:12px auto 0;background:linear-gradient(var(--cinema-gold),transparent)}
 .cinema-brow{display:flex;align-items:center;gap:18px;margin-bottom:23px}
 .cinema-brow::before{content:"";display:block;width:44px;height:1px;background:var(--cinema-gold)}
 .cinema-lede{max-width:760px}
@@ -120,7 +118,6 @@ body{background:#07191f}
   .cinema-hero-copy{font-size:14px}
   .cinema-hero-kicker{font-size:10px}
   .cinema-hero-subtitle{font-size:20px;letter-spacing:.12em}
-  .cinema-scroll{display:none}
   .cinema-tagline{grid-template-columns:1fr 1fr}
   .cinema-tagline span{font-size:12px;padding:22px 10px}
   .cinema-tagline span:nth-child(2){border-right:0}
@@ -179,4 +176,12 @@ body{background:#07191f}
     background:linear-gradient(90deg,rgba(3,14,20,.89),rgba(5,17,24,.57) 65%,rgba(5,17,24,.24)),
                linear-gradient(0deg,rgba(5,18,23,.95),transparent 35%)
   }
+}
+
+/* Keep the gallery controls in view on shorter screens. */
+@media (max-height: 880px) {
+  .cinema-hero-content { padding-block: 122px 94px; }
+  .cinema-hero-kicker { margin-bottom: 18px; }
+  .cinema-hero h1 { margin-bottom: 14px; }
+  .cinema-hero-copy { margin-block: 19px 24px; }
 }

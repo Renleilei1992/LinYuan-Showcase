@@ -1,10 +1,10 @@
 # LinYuan-Showcase · 新会话交接
 
-更新于 2026-12-27（UTC+08）。分支 `feat/chenxing-gallery` 基于 main 3daa7eb（已合并 #15），基线 Actions #34 通过，开始时无打开的 PR。
+更新于 2026-12-27（UTC+08）。分支 `feat/hero-slideshow` 基于 main 9a73740（已合并 #16），基线 Actions #36 通过，开始时无打开的 PR。
 
-## 沉星岛概念图集
+## 首页概念图轮播
 
-- /media/#chenxing-art 位于三维勘景入口之后。新增 7 张 2048 × 1146 WebP，共 2,131,076 字节。图片和标题映射见 ASSET_PROVENANCE.md。保留原图与边角标记，按 AI 概念图展示。
-- 影像馆两组共 15 幅，懒加载并链接同域原图。未调整三维勘景页面、首页、日志、部署配置或存储服务。
-- 本地静态构建 36 页，字体、Astro 检查与 Wrangler dry-run 通过。Chromium 在 1366、390、320 像素宽度检查了 15 幅图片的解码、尺寸、链接和页面宽度，实测首图新窗口打开。未做手机真机测试。
-- 更新前已核对线上 /media/ 和旧图 hero-island.webp。合并后分别检查 main Actions 及 https://linyuan-showcase.ly-studio.workers.dev/media/#chenxing-art 的图集和 7 张原图，线上版本以实际响应为准。
+- HeroGallery 保留首页主图，按需加载沉星岛七景。每 7 秒淡入下一幅。手动切图后暂停，支持键盘、触屏与点击图名看原尺寸图。减少动态效果时默认静止。离屏和后台暂停计时。
+- 影像馆和轮播共用 src/data/chenxing.ts。沉星岛 01、03、04 已局部修复边角的乱码并在原路径更新，保留 2048 × 1146，未更改另外 4 幅。详见 ASSET_PROVENANCE.md。
+- 本地检查包括静态构建、字体、Astro、Wrangler dry-run 及 Chromium 桌面和窄屏交互。手机使用模拟触控，未测真机。
+- 合并后分别核对 main Actions 与 https://linyuan-showcase.ly-studio.workers.dev/ ，对照 /media/#chenxing-art 和三个同域 WebP 的实际响应，避免仅据 CI 判断上线状态。
