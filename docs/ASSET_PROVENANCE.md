@@ -43,7 +43,7 @@
 | 官网文件 | 来源与处理 | 使用范围 |
 | --- | --- | --- |
 | public/media/chenxing/index.html | 项目提供的 Chenxing-06-3D.html，内嵌 Three.js r160，保留 MIT 许可全文。官网增加预览标识、全屏、影像馆导航和加载失败处理，适配窄屏操作。 | 独立浏览三维设计模型 |
-| public/media/chenxing/Chenxing-06-Hillside.jpg | 项目提供的同版三维勘景静帧，1920 × 1100，原图未改 | 三处入口、加载背景及静态后备 |
+| public/media/chenxing/Chenxing-06-Hillside.jpg | 项目提供的同版三维勘景静帧，1920 × 1100，原图未改 | 勘景独立页的分享图、加载背景及静态后备 |
 
 本次核对范围限于上述两项的官网展示。游戏设计、美术与场景数据沿用仓库分层授权，未附加独立素材再分发授权。
 
@@ -60,6 +60,8 @@
 | pine-overlook.webp | 一角视野.webp | 松间望渡 |
 | cliff-corridor.webp | 一角视野03.webp | 沿崖长廊 |
 | cloud-bridge.webp | 一角视野01.webp | 云桥飞瀑 |
+
+首页、世界观与影像馆的三维勘景入口使用《灯引归舟》作为封面。画面为 AI 概念图，点击后打开独立的三维关卡设计预览。
 
 ## 第三方资源和待审核来源
 

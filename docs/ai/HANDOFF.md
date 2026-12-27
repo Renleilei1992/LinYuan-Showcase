@@ -1,10 +1,9 @@
 # LinYuan-Showcase · 新会话交接
 
-更新于 2026-12-27（UTC+08）。分支 `feat/hero-slideshow` 基于 main 9a73740（已合并 #16），基线 Actions #36 通过，开始时无打开的 PR。
+更新于 2026-12-27（UTC+08）。分支 `fix/chenxing-concept-cover` 基于 main 58f7176（已合并 #17）。开始时无打开的 PR，GitHub 查询未返回该基线的 Actions 记录。
 
-## 首页概念图轮播
+## 沉星岛勘景封面
 
-- HeroGallery 保留首页主图，按需加载沉星岛七景。每 7 秒淡入下一幅。手动切图后暂停，支持键盘、触屏与点击图名看原尺寸图。减少动态效果时默认静止。离屏和后台暂停计时。
-- 影像馆和轮播共用 src/data/chenxing.ts。沉星岛 01、03、04 已局部修复边角的乱码并在原路径更新，保留 2048 × 1146，未更改另外 4 幅。详见 ASSET_PROVENANCE.md。
-- 本地检查包括静态构建、字体、Astro、Wrangler dry-run 及 Chromium 桌面和窄屏交互。手机使用模拟触控，未测真机。
-- 合并后分别核对 main Actions 与 https://linyuan-showcase.ly-studio.workers.dev/ ，对照 /media/#chenxing-art 和三个同域 WebP 的实际响应，避免仅据 CI 判断上线状态。
+- 首页、/world/、/media/ 的 #chenxing 共用《灯引归舟》官网版。入口标注 AI 概念图，点击后在新窗口打开关卡设计预览。独立勘景页、山腰静帧与首页轮播内容保持原样。
+- 本地构建 36 页，字体、Astro 检查和 Wrangler dry-run 通过。Chromium 检查桌面和手机宽度的三处入口与新窗口跳转，未测真机。
+- 改动前线上 /media/ 仍用山腰图。合并后分别核对 main Actions 和 https://linyuan-showcase.ly-studio.workers.dev/ 的三个入口，验收时检查 #chenxing img 实际加载的 /media/chenxing/concept/beacon.webp，避免与轮播或图集内的同图混淆。
