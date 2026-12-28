@@ -4,7 +4,7 @@ description: 修行者在空中化光疾行。飞掠途中可以转向、爬升�
 section: 战斗系统
 status: prototype
 published: true
-updated: 2026-12-22
+updated: 2026-12-28
 related: [combat-loop]
 ---
 
@@ -22,3 +22,9 @@ related: [combat-loop]
 上述操作来自沉星岛内部试飞。守岛告急时能否沿不同路线及时赶回引航台，还要放到[双路守岛](/devlog/2026-12-20-chenxing-defense/)的完整战斗中检验。
 
 [阅读沉星岛试飞记录](/devlog/2026-12-22-light-flight/)
+
+## 风雷翅与遁光
+
+装备[风雷翅](/devlog/2026-12-26-wind-thunder-wings/)时，起势阶段仍能看到双翼。化光后，双翼和翼上的雷弧随身形隐去，收势时再一同显现。当前原型的光梭与尾迹默认呈青绿色。
+
+[查看沉星岛月夜试飞记录](/devlog/2026-12-28-chenxing-moonlight/)
