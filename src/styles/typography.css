@@ -36,6 +36,11 @@ body.has-custom-display-font :is(
   line-height: 1.43;
 }
 
+.article-head h1,
+.collection-card h2 {
+  text-wrap: balance;
+}
+
 /* Milder handwritten tone for lore, supporting headlines and names. */
 body :is(
   .cinema-hero-subtitle,

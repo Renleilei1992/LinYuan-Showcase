@@ -4,7 +4,7 @@ description: 修行者在空中化光疾行。飞掠途中可以转向、爬升�
 section: 战斗系统
 status: prototype
 published: true
-updated: 2026-12-28
+updated: 2026-12-31
 related: [combat-loop]
 ---
 
@@ -27,4 +27,6 @@ related: [combat-loop]
 
 装备[风雷翅](/devlog/2026-12-26-wind-thunder-wings/)时，起势阶段仍能看到双翼。化光后，双翼和翼上的雷弧随身形隐去，收势时再一同显现。当前原型的光梭与尾迹默认呈青绿色。
 
-[查看沉星岛月夜试飞记录](/devlog/2026-12-28-chenxing-moonlight/)
+风雷翅的冲刺和万尺一线可以衔接。向前飞时按住 **左 Shift** 冲刺，翼尖会留下两道金青色雷光。此时按住 **R** 可以转入化光。松开 **R** 收势时，若仍按着前进键和 **左 Shift**，双翼展开后即可继续冲刺。
+
+[月夜里的青绿遁光](/devlog/2026-12-28-chenxing-moonlight/) · [风雷翅冲刺与空中御剑](/devlog/2026-12-31-chenxing-flight/)
